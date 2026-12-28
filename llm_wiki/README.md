@@ -21,7 +21,7 @@ A structured, English-language engineering wiki and cheat-sheet repository organ
 | 08 | SDLC | [08 — SDLC](./08-sdlc/README.md) | Waterfall, Agile, Scrum, Kanban, PMI-ACP, WBS, release strategies, system design, testing pyramid, code review |
 | 09 | AIDLC | [09 — AIDLC](./09-aidlc/README.md) | Spec-driven AI coding, BMAD-Method roles, brownfield workflows, `.cursorignore`/`.mdc` rules, LLM evals & guardrails |
 | 10 | Automation | [10 — Automation](./10-automation/README.md) | Bash/PowerShell/Python CLI, Maven/Gradle/Make, n8n/Temporal, Ansible/Terraform, Playwright/Cypress, API & agentic automation |
-| 11 | Design Systems | [11 — Design Systems](./11-design-system/README.md) | UI tokens (DTCG `2025.10`), GitHub repos, courses/books/roadmap, CSS `@layer` & theming, community hard problems |
+| 11 | UI Design Systems | [11 — UI Design Systems](./11-ui-design-system/README.md) | UI tokens (DTCG `2025.10`), GitHub repos, courses/books/roadmap, CSS `@layer` & theming, community hard problems |
 | 12 | System Design | [12 — System Design](./12-system-design/README.md) | Capacity estimation, CDN/LB, caching, sharding, CAP/PACELC, microservices, AWS VPC networking, resilience, observability |
 
 ## Repository Hub

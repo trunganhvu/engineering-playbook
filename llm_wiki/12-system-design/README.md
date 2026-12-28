@@ -4,7 +4,7 @@
 
 Concise engineering reference for **distributed backend architecture, scalability, cloud networking, and resilience**—synthesizing hands-on patterns across this repository's AWS, microservices, SQL, caching, and search directories.
 
-> **Disambiguation — Backend System Design vs UI Design Systems**: This domain covers **distributed/backend architecture** (capacity estimation, load balancing, caching, sharding, replication, messaging, VPC networking, resilience). For **frontend/UI Design Systems** (tokens, accessible components, Figma-to-code sync, theming), see [11 — Design Systems](../11-design-system/README.md).
+> **Disambiguation — Backend System Design vs UI Design Systems**: This domain covers **distributed/backend architecture** (capacity estimation, load balancing, caching, sharding, replication, messaging, VPC networking, resilience). For **frontend/UI Design Systems** (tokens, accessible components, Figma-to-code sync, theming), see [11 — UI Design Systems](../11-ui-design-system/README.md).
 
 ## Topic Guides
 
@@ -35,4 +35,4 @@ Concise engineering reference for **distributed backend architecture, scalabilit
 - [05 — DevSecOps](../05-devsecops/README.md) — IAM, Zero Trust, AppSec, and cloud/container hardening.
 - [07 — Data Ecosystem](../07-data-ecosystem/README.md) — Kafka internals, CDC, streaming, and lakehouse storage.
 - [08 — SDLC](../08-sdlc/README.md) — Delivery methodologies, testing pyramid, and code review gates.
-- [11 — Design Systems](../11-design-system/README.md) — Frontend UI tokens, component libraries, and accessibility standards.
+- [11 — UI Design Systems](../11-ui-design-system/README.md) — Frontend UI tokens, component libraries, and accessibility standards.

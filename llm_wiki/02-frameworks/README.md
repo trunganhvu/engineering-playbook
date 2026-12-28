@@ -32,4 +32,4 @@ Engineering reference covering modern web UI frameworks, state/data-fetching pat
 - [03 — Database](../03-database/README.md)
 - [05 — DevSecOps](../05-devsecops/README.md)
 - [08 — SDLC](../08-sdlc/README.md)
-- [11 — Design Systems](../11-design-system/README.md)
+- [11 — UI Design Systems](../11-ui-design-system/README.md)

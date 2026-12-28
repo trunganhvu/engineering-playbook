@@ -79,4 +79,4 @@ npm run lint && npm run build && npm run start
 - [Web & Other Languages (JS/TS)](../01-programming-languages/web-and-other-languages.md)
 - [Backend Frameworks](./backend-frameworks.md)
 - [Testing & Agentic Automation (MSW & E2E)](../10-automation/testing-and-agentic-automation.md)
-- [11 — Design Systems (Tokens, Repos, Courses & Community Solutions)](../11-design-system/README.md)
+- [11 — UI Design Systems (Tokens, Repos, Courses & Community Solutions)](../11-ui-design-system/README.md)
