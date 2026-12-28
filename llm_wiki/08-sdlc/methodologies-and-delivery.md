@@ -16,7 +16,7 @@
 
 ## Agile, Scrum & PMI-ACP Essentials
 
-Drawn from the Agile and PMI-ACP resources in [pmi/acp/PMIACP/](../../pmi/acp/PMIACP/):
+Drawn from the Agile and PMI-ACP resources in [pmi/acp/PMIACP/](../../local/pmi-acp-materials/):
 
 - **Scrum Artifacts & Events**: Product Backlog -> Sprint Planning -> Sprint Backlog -> Daily Scrum -> Sprint Review (demo increment) -> Sprint Retrospective (process improvement).
 - **Kanban Core Practices**: Visualize workflow, limit Work-In-Progress (WIP), manage flow (cycle time, throughput, Little's Law: $L = \lambda W$), make policies explicit, improve collaboratively.
@@ -27,11 +27,11 @@ Drawn from the Agile and PMI-ACP resources in [pmi/acp/PMIACP/](../../pmi/acp/PM
 
 ## Estimation, WBS & Business Context
 
-- **Work Breakdown Structure (WBS)**: Decompose deliverables hierarchically into verifiable work packages ([WBS.xlsm](../../management/WBS.xlsm)) so no integration, testing, or deployment effort is hidden.
+- **Work Breakdown Structure (WBS)**: Decompose deliverables hierarchically into verifiable work packages ([WBS.xlsm](../../labs/management/project-management/WBS.xlsm)) so no integration, testing, or deployment effort is hidden.
 - **Agile Estimation**:
   - *Story Points (Fibonacci: 1, 2, 3, 5, 8, 13)* measure relative complexity, effort, and uncertainty — not hours.
   - *Planning Poker* surfaces hidden assumptions between frontend, backend, and QA before committing to a sprint.
-- **Organizational & Financial Alignment**: Engineering tradeoffs connect to organizational planning (SMART goals, MBO, SWOT) and corporate finance (NPV/DCF, ROI, operating vs capital cost) summarized in [mba/](../../mba/) and [TCDN/README.md](../../mba/TCDN/README.md).
+- **Organizational & Financial Alignment**: Engineering tradeoffs connect to organizational planning (SMART goals, MBO, SWOT) and corporate finance (NPV/DCF, ROI, operating vs capital cost) summarized in [mba/](../../labs/management/mba/) and [TCDN/README.md](../../labs/management/mba/TCDN/README.md).
 
 ## Release & Deployment Strategies
 

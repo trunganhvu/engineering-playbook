@@ -1,11 +1,11 @@
 # `llm_wiki` — IT Knowledge Base
 
-A structured, English-language engineering wiki and cheat-sheet repository organizing core IT knowledge across **12 technical domains** and **20 inventoried self-study folders** in [`../`](../README.md).
+A structured, English-language engineering wiki and cheat-sheet repository organizing core IT knowledge across **12 technical domains**, cross-linked directly to the hands-on labs in [`../labs/`](../labs/README.md).
 
 ## Knowledge Base Overview
 
-- **12 Core IT Domains**: Concise references, comparison tables, code/CLI cheat-sheets, and pitfalls across languages, frameworks, databases, DevOps, DevSecOps, ML/DL, the data ecosystem, SDLC, AIDLC, automation, UI design systems, and backend system design.
-- **Repository Integration**: Every existing self-study directory in `f:\DEV\tutorials` is cataloged and mapped to wiki domains in [Repository Inventory](./repo-inventory.md).
+- **12 Core IT Domains**: Concise references, comparison tables, code/CLI cheat-sheets, and production pitfalls across languages, frameworks, databases, DevOps, DevSecOps, ML/DL, the data ecosystem, SDLC, AIDLC, automation, UI design systems, and backend system design.
+- **Hands-On Integration**: Wiki guides link directly into real experiments, Docker Compose stacks, Spring Boot modules, Vue projects, and SQL notes under [`../labs/`](../labs/README.md).
 
 ## Domain Navigation
 
@@ -22,18 +22,15 @@ A structured, English-language engineering wiki and cheat-sheet repository organ
 | 09 | AIDLC | [09 — AIDLC](./09-aidlc/README.md) | Spec-driven AI coding, BMAD-Method roles, brownfield workflows, `.cursorignore`/`.mdc` rules, LLM evals & guardrails |
 | 10 | Automation | [10 — Automation](./10-automation/README.md) | Bash/PowerShell/Python CLI, Maven/Gradle/Make, n8n/Temporal, Ansible/Terraform, Playwright/Cypress, API & agentic automation |
 | 11 | UI Design Systems | [11 — UI Design Systems](./11-ui-design-system/README.md) | UI tokens (DTCG `2025.10`), GitHub repos, courses/books/roadmap, CSS `@layer` & theming, community hard problems |
-| 12 | System Design | [12 — System Design](./12-system-design/README.md) | Capacity estimation, CDN/LB, caching, sharding, CAP/PACELC, microservices, AWS VPC networking, resilience, observability |
+| 12 | System Design | [12 — System Design](./12-system-design/README.md) | Capacity estimation, CDN/LB, caching, sharding, CAP/PACELC, microservices, protocols, auth, payments, architecture patterns |
 
-## Repository Hub
+## Local Verification & Inventory
 
-- **[Repository Inventory (`repo-inventory.md`)](./repo-inventory.md)** — Complete map of all 20 top-level directories in `f:\DEV\tutorials` (plus root `README.md` and `.gitignore`) to wiki domains.
-
-## Verification
-
-Run the built-in Python 3.12+ standard-library integrity verifier after any wiki edit:
+- Local inventory file: `repo-inventory.md` (tracks `labs/`, `references/`, and `local/` mappings).
+- Run the Python 3.12+ standard-library integrity verifier after edits:
 
 ```bash
-python f:\DEV\tutorials\llm_wiki\scripts\verify_wiki.py
+python llm_wiki/scripts/verify_wiki.py
 ```
 
-The script validates required files and hub coverage, UTF-8 encoding, minimum line counts, English-only prose rules, zero placeholder markers, relative Markdown links and heading anchors, and full 20-folder inventory coverage.
+The verifier validates required files and hub coverage, UTF-8 encoding, minimum line counts, English-only prose rules, zero placeholder markers, relative Markdown links and heading anchors, and full top-level directory coverage.

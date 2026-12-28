@@ -20,8 +20,8 @@
 
 ## Repository Cross-References
 
-- **Spring AI & OpenAI Integration**: [SpringBootOpenAI](../../spring%20boot/spring-boot-all/SpringBootOpenAI/) ([OpenAiServices.java](../../spring%20boot/spring-boot-all/SpringBootOpenAI/src/main/java/ai/spring/code/services/OpenAiServices.java)) demonstrates chat completions, system/user/assistant message roles, and multimodal image prompting in Java.
-- **Batch & Pipeline Foundations**: [spring-batch](../../spring%20boot/spring-boot-all/spring-batch/) illustrates chunk-oriented offline data processing that commonly precedes feature generation or batch inference.
+- **Spring AI & OpenAI Integration**: [SpringBootOpenAI](../../references/SpringBootOpenAI/) ([OpenAiServices.java](../../references/SpringBootOpenAI/src/main/java/ai/spring/code/services/OpenAiServices.java)) demonstrates chat completions, system/user/assistant message roles, and multimodal image prompting in Java.
+- **Batch & Pipeline Foundations**: [spring-batch](../../labs/frameworks/spring-boot/spring-boot-all/spring-batch/) illustrates chunk-oriented offline data processing that commonly precedes feature generation or batch inference.
 
 ## Related Wiki Domains
 

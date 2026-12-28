@@ -1,4 +1,0 @@
-package org.anhvt.springbootword.service;
-
-public class FileUtils {
-}

@@ -2,11 +2,11 @@
 
 > [Wiki Home](../README.md) / [Database](./README.md) / **NoSQL & Search**
 
-Non-relational engines trade arbitrary ad-hoc joins and cross-entity ACID transactions for predictable horizontal scale, sub-millisecond in-memory latency, inverted-index full-text search, or vector similarity retrieval. This page synthesizes [docker/redis/](../../docker/redis/) and [elasticsearch/](../../elasticsearch/).
+Non-relational engines trade arbitrary ad-hoc joins and cross-entity ACID transactions for predictable horizontal scale, sub-millisecond in-memory latency, inverted-index full-text search, or vector similarity retrieval. This page synthesizes [docker/redis/](../../labs/devops/docker/redis/) and [elasticsearch/](../../labs/databases/elasticsearch/).
 
 ## Redis Architecture & Best Practices
 
-Synthesized from [docker/redis/README.md](../../docker/redis/README.md) and [docker/redis/](../../docker/redis/):
+Synthesized from [docker/redis/README.md](../../labs/devops/docker/redis/README.md) and [docker/redis/](../../labs/devops/docker/redis/):
 
 ### Key Naming & Data Structures
 
@@ -31,7 +31,7 @@ requirepass strong_secret_here
 ```
 
 - **TTL Guidelines**: Tokens `5–15 min`, Sessions `30–60 min`, Hot DB cache `1–10 min`, Rate limits `1–60 min`.
-- **High Availability**: Deploy **Redis Sentinel** (automatic primary failover) or **Redis Cluster** (16,384 hash slots sharded across nodes); see [docker/redis/redis-master-slave-sentinel/](../../docker/redis/redis-master-slave-sentinel/).
+- **High Availability**: Deploy **Redis Sentinel** (automatic primary failover) or **Redis Cluster** (16,384 hash slots sharded across nodes); see [docker/redis/redis-master-slave-sentinel/](../../labs/devops/docker/redis/redis-master-slave-sentinel/).
 - **Pitfalls**: Never run `KEYS *` in production (blocks single thread; use `SCAN` with `COUNT`), avoid large multi-MB values, and guard against **cache stampede** (use jittered TTLs or singleflight/mutex locks) and **cache penetration** (cache empty sentinel / Bloom filter).
 
 ## Document, Key-Value & Wide-Column Stores
@@ -46,7 +46,7 @@ requirepass strong_secret_here
 
 ## Elasticsearch & ELK Stack
 
-Synthesized from [elasticsearch/elasticsearch-cheatsheet.md](../../elasticsearch/elasticsearch-cheatsheet.md) and [elasticsearch/spring-boot-elk/](../../elasticsearch/spring-boot-elk/):
+Synthesized from [elasticsearch/elasticsearch-cheatsheet.md](../../labs/databases/elasticsearch/elasticsearch-cheatsheet.md) and [elasticsearch/spring-boot-elk/](../../labs/databases/elasticsearch/spring-boot-elk/):
 
 - **Core Architecture**: Inverted index per Lucene shard; `keyword` fields for exact filtering/aggregations (`term`, `terms`), `text` fields analyzed into tokens for BM25 full-text relevance (`match`, `multi_match`).
 - **Zero-Downtime Reindexing**: Point applications to an **alias**, create a new index with updated mappings, reindex, and atomically swap the alias via `POST /_aliases`.

@@ -12,21 +12,21 @@ Synthesizing [12 — System Design](../12-system-design/README.md) and [Architec
 |---|---|---|---|
 | **Modular Monolith** | Simple deployment, ACID transactions, low latency, easy refactoring | Single scaling unit, shared runtime blast radius | Early/mid products, small-to-medium teams |
 | **Microservices** | Independent deploy/scale, polyglot stacks, fault isolation | Distributed transactions (Sagas), network latency, observability overhead | Large orgs with clear bounded contexts & scaling bottlenecks |
-| **Event-Driven** | Loose temporal coupling, spike buffering, audit log | Eventual consistency, harder end-to-end debugging | Cross-service async workflows ([KafkaVsRabbitMQ.md](../../microservices/KafkaVsRabbitMQ.md)) |
+| **Event-Driven** | Loose temporal coupling, spike buffering, audit log | Eventual consistency, harder end-to-end debugging | Cross-service async workflows ([KafkaVsRabbitMQ.md](../../labs/architecture/microservices/KafkaVsRabbitMQ.md)) |
 
 ### Core Scalability Building Blocks
 
-- **Load Balancing & Edge**: L4/L7 load balancers, TLS termination, CDN caching, rate limiting, and API Gateway routing ([spring-cloud-gateway](../../spring%20boot/spring-boot-all/spring-cloud-gateway/)).
-- **Caching**: Cache-aside / read-through in Redis ([spring-boot-redis-cache](../../spring%20boot/spring-boot-all/spring-boot-redis-cache/)) with explicit TTLs and jitter to avoid thundering herds.
-- **Resilience**: Timeouts, bounded retries with exponential backoff + jitter, circuit breakers ([spring-boot-circuit-breaker](../../spring%20boot/spring-boot-all/spring-boot-circuit-breaker/)), and bulkheads.
+- **Load Balancing & Edge**: L4/L7 load balancers, TLS termination, CDN caching, rate limiting, and API Gateway routing ([spring-cloud-gateway](../../labs/frameworks/spring-boot/spring-boot-all/spring-cloud-gateway/)).
+- **Caching**: Cache-aside / read-through in Redis ([spring-boot-redis-cache](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-redis-cache/)) with explicit TTLs and jitter to avoid thundering herds.
+- **Resilience**: Timeouts, bounded retries with exponential backoff + jitter, circuit breakers ([spring-boot-circuit-breaker](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-circuit-breaker/)), and bulkheads.
 
 ## Software Testing Pyramid & Phases
 
-Synthesizing [01.ManualTest.md](../../test/01.ManualTest.md) and automated testing practice:
+Synthesizing [01.ManualTest.md](../../labs/testing/manual-testing/01.ManualTest.md) and automated testing practice:
 
 | Level | Scope & Environment | Primary Owner | Typical Tools & Coverage |
 |---|---|---|---|
-| **Unit Testing (UT)** | Isolated function/method/service logic (local/CI) | Developer | JUnit/Mockito ([spring-boot-test](../../spring%20boot/spring-boot-all/spring-boot-test/)), pytest, Vitest; C0/C1/C2 branch coverage |
+| **Unit Testing (UT)** | Isolated function/method/service logic (local/CI) | Developer | JUnit/Mockito ([spring-boot-test](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-test/)), pytest, Vitest; C0/C1/C2 branch coverage |
 | **Integration Testing (IT)** | Service-to-DB, FE-to-BE, module contracts (dev/IT env) | Dev & QA | Testcontainers, Postman/Newman, MSW; strategies: Incremental, Top-Down (stubs), Bottom-Up (drivers), Sandwich, Big Bang |
 | **System Testing (ST)** | End-to-end deployed system in prod-like staging | QA / Test | Playwright, Selenium, batch & file verification |
 | **Acceptance Testing (UAT)** | Business & stakeholder validation before go-live | End User / PO | Production-like scenarios; critical defect triage |
@@ -63,7 +63,7 @@ Synthesizing [01.ManualTest.md](../../test/01.ManualTest.md) and automated testi
   2. *Security & Reliability*: Authz checks, parameterized queries, timeouts, idempotency.
   3. *Maintainability*: Clear naming, minimal coupling, no speculative abstractions.
 - **Architectural Drivers & Senior Practices**: Tie design choices explicitly to **architectural drivers** (availability, latency, consistency, cost, team size) and documented tradeoffs; handle review disagreements with evidence/ADRs rather than taste; decompose work into vertical slices, onboard systematically onto legacy codebases (entry points -> data model -> deploy path -> tests), and mentor through pairing and clear feedback.
-- **Automated Gates**: Formatting/linting, unit/integration suite, coverage thresholds, and static analysis ([spring-boot-sonarqube](../../spring%20boot/spring-boot-all/spring-boot-sonarqube/)) must pass before human approval.
+- **Automated Gates**: Formatting/linting, unit/integration suite, coverage thresholds, and static analysis ([spring-boot-sonarqube](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-sonarqube/)) must pass before human approval.
 
 ## Best Practices & Common Pitfalls
 

@@ -20,9 +20,9 @@
 
 ## Repository Cross-References
 
-- **BMAD-Method Reference Project**: [bmad method/portal-project/](../../bmad%20method/portal-project/) contains `.bmad-core/` ([user-guide.md](../../bmad%20method/portal-project/.bmad-core/user-guide.md), [working-in-the-brownfield.md](../../bmad%20method/portal-project/.bmad-core/working-in-the-brownfield.md), [core-config.yaml](../../bmad%20method/portal-project/.bmad-core/core-config.yaml)), specialized agent definitions, and [Cursor .mdc rules](../../bmad%20method/portal-project/.cursor/rules/).
-- **AI Editor Starter Templates**: [ai_editor/nextjs15-starter/](../../ai_editor/nextjs15-starter/) includes [.cursorignore](../../ai_editor/nextjs15-starter/.cursorignore), strict TypeScript API wrappers, and Zod validation scaffolds suited for AI-assisted coding.
-- **JVM AI Integration**: [SpringBootOpenAI](../../spring%20boot/spring-boot-all/SpringBootOpenAI/) demonstrates Spring AI chat and multimodal integration.
+- **BMAD-Method Reference Project**: [bmad method/portal-project/](../../labs/ai-engineering/bmad-method/portal-project/) contains `.bmad-core/` ([user-guide.md](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/user-guide.md), [working-in-the-brownfield.md](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/working-in-the-brownfield.md), [core-config.yaml](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/core-config.yaml)), specialized agent definitions, and [Cursor .mdc rules](../../labs/ai-engineering/bmad-method/portal-project/.cursor/rules/).
+- **AI Editor Starter Templates**: [ai_editor/nextjs15-starter/](../../references/nextjs15-starter/) includes [.cursorignore](../../references/nextjs15-starter/.cursorignore), strict TypeScript API wrappers, and Zod validation scaffolds suited for AI-assisted coding.
+- **JVM AI Integration**: [SpringBootOpenAI](../../references/SpringBootOpenAI/) demonstrates Spring AI chat and multimodal integration.
 
 ## Related Wiki Domains
 

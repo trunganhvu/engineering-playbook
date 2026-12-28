@@ -19,7 +19,7 @@ Reliable software delivery starts with predictable Linux shell operations, disci
 
 ## 2. Git Architecture & Daily Cheat-Sheet
 
-Synthesized from [`../../git/git.md`](../../git/git.md):
+Synthesized from [`../../git/git.md`](../../labs/devops/git/git.md):
 
 ```text
 [Working Directory] --(git add)--> [Staging / Index] --(git commit)--> [Local Repo] --(git push)--> [Remote Repo]
@@ -68,7 +68,7 @@ git push origin feature/x --force-with-lease   # safer than raw --force
 
 ### SSH Authentication for GitHub & GitLab
 
-Synthesized from [`../../git/ssh_github.md`](../../git/ssh_github.md) and [`../../git/ssh_gitlab.md`](../../git/ssh_gitlab.md):
+Synthesized from [`../../git/ssh_github.md`](../../labs/devops/git/ssh_github.md) and [`../../git/ssh_gitlab.md`](../../labs/devops/git/ssh_gitlab.md):
 
 ```bash
 # Generate key pair (Ed25519 preferred; RSA 4096 also supported)
@@ -92,7 +92,7 @@ A production CI/CD pipeline separates **Continuous Integration** (lint, unit tes
 
 ### Jenkins + Maven + Docker Pattern
 
-From [`../../cicd/README.md`](../../cicd/README.md) and [`../../cicd/jenkins-github-spring-maven-docker/README.md`](../../cicd/jenkins-github-spring-maven-docker/README.md):
+From [`../../cicd/README.md`](../../labs/devops/cicd/README.md) and [`../../cicd/jenkins-github-spring-maven-docker/README.md`](../../labs/devops/cicd/jenkins-github-spring-maven-docker/README.md):
 
 ```groovy
 pipeline {
@@ -123,7 +123,7 @@ pipeline {
 
 ### GitLab CI Multi-Stage Pipeline Pattern
 
-From [`../../cicd/demo/student-gitlab/README.md`](../../cicd/demo/student-gitlab/README.md) and [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../cicd/demo/student-gitlab/.gitlab-ci.yml):
+From [`../../cicd/demo/student-gitlab/README.md`](../../labs/devops/cicd/demo/student-gitlab/README.md) and [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../labs/devops/cicd/demo/student-gitlab/.gitlab-ci.yml):
 
 ```yaml
 stages:
@@ -163,8 +163,8 @@ docker-build:
 
 ## 5. Repository References
 
-- [`../../git/git.md`](../../git/git.md) — Complete Git command reference (flow, reset, revert, merge, stash, rebase, reflog, blame).
-- [`../../git/ssh_github.md`](../../git/ssh_github.md) and [`../../git/ssh_gitlab.md`](../../git/ssh_gitlab.md) — SSH key generation and remote setup.
-- [`../../cicd/README.md`](../../cicd/README.md) — Running Jenkins in Docker and retrieving initial admin credentials.
-- [`../../cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile`](../../cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile) — Jenkinsfile and Compose deployment for Spring Boot.
-- [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../cicd/demo/student-gitlab/.gitlab-ci.yml) — 4-stage GitLab CI pipeline with `docker:dind` and SSH deploy.
+- [`../../git/git.md`](../../labs/devops/git/git.md) — Complete Git command reference (flow, reset, revert, merge, stash, rebase, reflog, blame).
+- [`../../git/ssh_github.md`](../../labs/devops/git/ssh_github.md) and [`../../git/ssh_gitlab.md`](../../labs/devops/git/ssh_gitlab.md) — SSH key generation and remote setup.
+- [`../../cicd/README.md`](../../labs/devops/cicd/README.md) — Running Jenkins in Docker and retrieving initial admin credentials.
+- [`../../cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile`](../../labs/devops/cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile) — Jenkinsfile and Compose deployment for Spring Boot.
+- [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../labs/devops/cicd/demo/student-gitlab/.gitlab-ci.yml) — 4-stage GitLab CI pipeline with `docker:dind` and SSH deploy.

@@ -1,0 +1,8 @@
+[
+  { "id": 1, "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "year": 1925, "genre": "Novel", "pages": 218 },
+  { "id": 2, "title": "To Kill a Mockingbird", "author": "Harper Lee", "year": 1960, "genre": "Novel", "pages": 281 },
+  { "id": 3, "title": "1984", "author": "George Orwell", "year": 1949, "genre": "Dystopian", "pages": 328 },
+  { "id": 4, "title": "Pride and Prejudice", "author": "Jane Austen", "year": 1813, "genre": "Romance", "pages": 432 },
+  { "id": 5, "title": "The Hobbit", "author": "J.R.R. Tolkien", "year": 1937, "genre": "Fantasy", "pages": 310 },
+  { "id": 6, "title": "The Catcher in the Rye", "author": "J.D. Salinger", "year": 1951, "genre": "Novel", "pages": 234 }
+]

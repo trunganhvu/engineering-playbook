@@ -8,7 +8,7 @@ Containers package an application and its runtime dependencies into an immutable
 
 ### Multi-Stage Builds + `jlink` Custom JRE
 
-Multi-stage builds separate build tools (compilers, Maven/npm caches) from the runtime image, slashing attack surface and image pull times. For Java/Spring Boot services, [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../docker/spring-boot/spring-maven-jlink/Dockerfile) demonstrates shrinking the JRE itself using `jdeps` + `jlink`:
+Multi-stage builds separate build tools (compilers, Maven/npm caches) from the runtime image, slashing attack surface and image pull times. For Java/Spring Boot services, [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../labs/devops/docker/spring-boot/spring-maven-jlink/Dockerfile) demonstrates shrinking the JRE itself using `jdeps` + `jlink`:
 
 ```dockerfile
 # Stage 1: Build JAR and craft minimal JRE
@@ -82,7 +82,7 @@ docker stats --no-stream
 
 ### Docker Swarm Operational Flow
 
-Synthesized from [`../../docker/docker-swarm/simple-demo/README.md`](../../docker/docker-swarm/simple-demo/README.md):
+Synthesized from [`../../docker/docker-swarm/simple-demo/README.md`](../../labs/devops/docker/docker-swarm/simple-demo/README.md):
 
 ```bash
 docker swarm init
@@ -117,7 +117,7 @@ helm upgrade --install my-app ./chart -n prod --create-namespace -f values-prod.
 
 ## 5. Best Practices & Common Pitfalls
 
-- **Use service DNS names, not `localhost`, inside Compose/K8s**: As highlighted in [`../../devops/prometheus_mysql/README.md`](../../devops/prometheus_mysql/README.md), containers reach siblings via service name (`mysql:3306`, `prometheus:9090`), never `localhost`.
+- **Use service DNS names, not `localhost`, inside Compose/K8s**: As highlighted in [`../../devops/prometheus_mysql/README.md`](../../labs/devops/observability/prometheus_mysql/README.md), containers reach siblings via service name (`mysql:3306`, `prometheus:9090`), never `localhost`.
 - **Always define CPU/memory `requests` and `limits` in Kubernetes**: Unbounded containers risk noisy-neighbor CPU throttling or node-wide OOMKills.
 - **Configure separate `readinessProbe` and `livenessProbe`**: Failing readiness removes a Pod from Service endpoints gracefully; failing liveness restarts the container.
 - **Avoid `latest` tags in `Deployment` manifests**: `imagePullPolicy` ambiguity can leave nodes running mismatched image versions.
@@ -125,8 +125,8 @@ helm upgrade --install my-app ./chart -n prod --create-namespace -f values-prod.
 
 ## 6. Repository References
 
-- [`../../docker/README.md`](../../docker/README.md) — Index of Node.js, NestJS, Angular, Vue, React, Java, Spring Boot, Flask, and Django container templates.
-- [`../../docker/fastapi/Dockerfile`](../../docker/fastapi/Dockerfile) and [`../../docker/fastapi/docker-compose.yml`](../../docker/fastapi/docker-compose.yml) — Python FastAPI containerization.
-- [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../docker/spring-boot/spring-maven-jlink/Dockerfile) — Multi-stage Spring Boot + `jdeps` + `jlink` image.
-- [`../../docker/spring-postgresql/compose.yaml`](../../docker/spring-postgresql/compose.yaml) — Full-stack Spring Boot + PostgreSQL Compose template.
-- [`../../docker/docker-swarm/simple-demo/README.md`](../../docker/docker-swarm/simple-demo/README.md) and [`../../docker/docker-swarm/simple-loadbalancer/nginx.conf`](../../docker/docker-swarm/simple-loadbalancer/nginx.conf) — Swarm secrets, auto-heal, scaling, and Nginx load balancing.
+- [`../../docker/README.md`](../../labs/devops/docker/README.md) — Index of Node.js, NestJS, Angular, Vue, React, Java, Spring Boot, Flask, and Django container templates.
+- [`../../docker/fastapi/Dockerfile`](../../labs/devops/docker/fastapi/Dockerfile) and [`../../docker/fastapi/docker-compose.yml`](../../labs/devops/docker/fastapi/docker-compose.yml) — Python FastAPI containerization.
+- [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../labs/devops/docker/spring-boot/spring-maven-jlink/Dockerfile) — Multi-stage Spring Boot + `jdeps` + `jlink` image.
+- [`../../docker/spring-postgresql/compose.yaml`](../../labs/devops/docker/spring-postgresql/compose.yaml) — Full-stack Spring Boot + PostgreSQL Compose template.
+- [`../../docker/docker-swarm/simple-demo/README.md`](../../labs/devops/docker/docker-swarm/simple-demo/README.md) and [`../../docker/docker-swarm/simple-loadbalancer/nginx.conf`](../../labs/devops/docker/docker-swarm/simple-loadbalancer/nginx.conf) — Swarm secrets, auto-heal, scaling, and Nginx load balancing.

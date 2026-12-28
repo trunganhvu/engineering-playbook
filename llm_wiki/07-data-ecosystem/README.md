@@ -24,10 +24,10 @@
 
 ## Repository Cross-References
 
-- **Broker Tradeoffs**: [KafkaVsRabbitMQ.md](../../microservices/KafkaVsRabbitMQ.md) compares RabbitMQ (AMQP complex routing, lightweight small payloads) against Kafka (distributed append-only log, horizontal scale, replayable high-throughput streams).
-- **Batch Processing**: [spring-batch](../../spring%20boot/spring-boot-all/spring-batch/) implements `CsvToDatabaseJob`, item readers/processors/writers, listeners, and tasklets.
-- **Log & Search Pipelines**: [elasticsearch](../../elasticsearch/) and [spring-boot-elk](../../elasticsearch/spring-boot-elk/) demonstrate log ingestion and indexing pipelines.
-- **Relational & Caching Foundations**: [sql](../../sql/) and [docker/redis](../../docker/redis/).
+- **Broker Tradeoffs**: [KafkaVsRabbitMQ.md](../../labs/architecture/microservices/KafkaVsRabbitMQ.md) compares RabbitMQ (AMQP complex routing, lightweight small payloads) against Kafka (distributed append-only log, horizontal scale, replayable high-throughput streams).
+- **Batch Processing**: [spring-batch](../../labs/frameworks/spring-boot/spring-boot-all/spring-batch/) implements `CsvToDatabaseJob`, item readers/processors/writers, listeners, and tasklets.
+- **Log & Search Pipelines**: [elasticsearch](../../labs/databases/elasticsearch/) and [spring-boot-elk](../../labs/databases/elasticsearch/spring-boot-elk/) demonstrate log ingestion and indexing pipelines.
+- **Relational & Caching Foundations**: [sql](../../labs/databases/sql/) and [docker/redis](../../labs/devops/docker/redis/).
 
 ## Related Wiki Domains
 

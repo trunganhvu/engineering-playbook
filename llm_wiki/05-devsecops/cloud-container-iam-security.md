@@ -17,7 +17,7 @@ Zero Trust replaces implicit network trust ("inside the VPC = safe") with contin
 
 ### Keycloak + Spring Boot 3 Integration Pattern
 
-Synthesized from [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../spring%20boot/spring-boot-3-keycloak-integration/README.md) and [`../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md`](../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md):
+Synthesized from [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../references/spring-boot-3-keycloak-integration/README.md) and [`../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md`](../../labs/frameworks/spring-boot/spring-boot-all/spring-cloud-gateway/README.md):
 
 - **Centralized Identity Provider**: Run Keycloak (backed by PostgreSQL) to manage realms, clients, RBAC roles, and MFA outside application code.
 - **Resource Server Validation**: Backend APIs and Spring Cloud Gateway validate JWT signatures against Keycloak's JWKS endpoint (`issuer-uri` / `jwk-set-uri`), enforcing role claims without storing session state.
@@ -26,7 +26,7 @@ Synthesized from [`../../spring%20boot/spring-boot-3-keycloak-integration/README
 
 ### Image & Runtime Checklist
 
-1. **Minimal / Distroless / `jlink` Base Images**: Strip package managers (`apk`, `apt`) and shells where possible; see [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../docker/spring-boot/spring-maven-jlink/Dockerfile).
+1. **Minimal / Distroless / `jlink` Base Images**: Strip package managers (`apk`, `apt`) and shells where possible; see [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../labs/devops/docker/spring-boot/spring-maven-jlink/Dockerfile).
 2. **Vulnerability Scanning with Trivy**:
 
 ```bash
@@ -55,7 +55,7 @@ securityContext:
 
 ## 3. AWS Network Security & Cloud Controls
 
-Synthesized from [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md) and [12 — System Design: Architecture & Cloud Patterns](../12-system-design/architecture-and-cloud-patterns.md):
+Synthesized from [`../../aws/AwsForBeginner.md`](../../labs/devops/aws/AwsForBeginner.md) and [12 — System Design: Architecture & Cloud Patterns](../12-system-design/architecture-and-cloud-patterns.md):
 
 | Control | Scope | Stateful? | Rule Semantics | Primary Use Case |
 |---|---|---|---|---|
@@ -100,7 +100,7 @@ spec:
 
 ## 6. Repository & Wiki References
 
-- [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../spring%20boot/spring-boot-3-keycloak-integration/README.md) and [`../../spring%20boot/spring-boot-keycloak/pom.xml`](../../spring%20boot/spring-boot-keycloak/pom.xml) — Local Keycloak + PostgreSQL and Spring Boot OIDC integration.
-- [`../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md`](../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md) — Central edge routing layer for microservices security enforcement.
-- [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../docker/spring-boot/spring-maven-jlink/Dockerfile) — Minimal JRE image construction reducing runtime CVE surface.
+- [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../references/spring-boot-3-keycloak-integration/README.md) and [`../../spring%20boot/spring-boot-keycloak/pom.xml`](../../labs/frameworks/spring-boot/spring-boot-keycloak/pom.xml) — Local Keycloak + PostgreSQL and Spring Boot OIDC integration.
+- [`../../spring%20boot/spring-boot-all/spring-cloud-gateway/README.md`](../../labs/frameworks/spring-boot/spring-boot-all/spring-cloud-gateway/README.md) — Central edge routing layer for microservices security enforcement.
+- [`../../docker/spring-boot/spring-maven-jlink/Dockerfile`](../../labs/devops/docker/spring-boot/spring-maven-jlink/Dockerfile) — Minimal JRE image construction reducing runtime CVE surface.
 - [12 — System Design: Architecture & Cloud Patterns](../12-system-design/architecture-and-cloud-patterns.md) — Subnets, route tables, NAT/IGW, Security Groups, NACLs, and cloud security posture pillars.

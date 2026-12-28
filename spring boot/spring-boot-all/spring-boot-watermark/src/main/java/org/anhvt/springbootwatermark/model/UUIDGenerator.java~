@@ -1,4 +1,0 @@
-package org.anhvt.springbootwatermark.model;
-
-public class UUIDGenerator {
-}

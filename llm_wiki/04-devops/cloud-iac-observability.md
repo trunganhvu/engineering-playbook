@@ -6,7 +6,7 @@ Modern DevOps combines elastic cloud primitives, declarative Infrastructure as C
 
 ## 1. Cloud Models & AWS Core Primitives
 
-Synthesized from [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md):
+Synthesized from [`../../aws/AwsForBeginner.md`](../../labs/devops/aws/AwsForBeginner.md):
 
 | Service Model | Provider Manages | Customer Manages | AWS Examples |
 |---|---|---|---|
@@ -21,7 +21,7 @@ Synthesized from [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md):
 - **Storage & Database**: S3 (object storage — always enable Versioning + all 4 Block Public Access flags unless intentionally public), EBS (block storage), EFS (shared POSIX), RDS/Aurora (managed SQL), DynamoDB (serverless NoSQL), ElastiCache.
 - **Networking & Messaging**: VPC, ALB/NLB, Route 53, CloudFront, NAT Gateway, PrivateLink, Transit Gateway, SQS, SNS, EventBridge, API Gateway.
 
-Repo Spring Boot + AWS integrations: [`../../spring%20boot/demo/AWS-S3/README.md`](../../spring%20boot/demo/AWS-S3/README.md), [`../../spring%20boot/demo/AWS-SQS/README.md`](../../spring%20boot/demo/AWS-SQS/README.md), and [`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../spring%20boot/demo/AWS-CLOUDWATCH/README.md).
+Repo Spring Boot + AWS integrations: [`../../spring%20boot/demo/AWS-S3/README.md`](../../labs/frameworks/spring-boot/demo/AWS-S3/README.md), [`../../spring%20boot/demo/AWS-SQS/README.md`](../../labs/frameworks/spring-boot/demo/AWS-SQS/README.md), and [`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../labs/frameworks/spring-boot/demo/AWS-CLOUDWATCH/README.md).
 
 ## 2. Infrastructure as Code (IaC) & GitOps
 
@@ -52,7 +52,7 @@ terraform apply tfplan
 
 ### Prometheus + Grafana + MySQL Exporter Stack
 
-Synthesized from [`../../devops/prometheus_mysql/README.md`](../../devops/prometheus_mysql/README.md) and [`../../devops/prometheus_mysql/docker-compose.yml`](../../devops/prometheus_mysql/docker-compose.yml):
+Synthesized from [`../../devops/prometheus_mysql/README.md`](../../labs/devops/observability/prometheus_mysql/README.md) and [`../../devops/prometheus_mysql/docker-compose.yml`](../../labs/devops/observability/prometheus_mysql/docker-compose.yml):
 
 ```yaml
 # prometheus.yml scrape config inside Docker Compose network
@@ -78,9 +78,9 @@ mysql_global_status_threads_connected       # Active DB connections
 
 ### Spring Boot Actuator + ELK Log Aggregation
 
-- **Health & Metrics Endpoints** ([`../../spring%20boot/spring-boot-all/spring-boot-actuator/README.md`](../../spring%20boot/spring-boot-all/spring-boot-actuator/README.md)): Exposes `/actuator/health`, `/actuator/metrics`, `/actuator/heapdump`, `/actuator/threaddump`, and `/actuator/prometheus`.
-- **ELK Stack** ([`../../elasticsearch/README.md`](../../elasticsearch/README.md), [`../../elasticsearch/spring-boot-elk-git/README.md`](../../elasticsearch/spring-boot-elk-git/README.md)): Ships JSON logs from Spring Boot Logback -> Logstash -> Elasticsearch (port `9200`) -> Kibana (port `5601`).
-- **CloudWatch Log Shipping** ([`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../spring%20boot/demo/AWS-CLOUDWATCH/README.md)): Prefer writing local log files and forwarding via CloudWatch Agent / Fluent Bit rather than blocking app threads with synchronous SDK log calls.
+- **Health & Metrics Endpoints** ([`../../spring%20boot/spring-boot-all/spring-boot-actuator/README.md`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-actuator/README.md)): Exposes `/actuator/health`, `/actuator/metrics`, `/actuator/heapdump`, `/actuator/threaddump`, and `/actuator/prometheus`.
+- **ELK Stack** ([`../../elasticsearch/README.md`](../../labs/databases/elasticsearch/README.md), [`../../elasticsearch/spring-boot-elk-git/README.md`](../../references/spring-boot-elk-git/README.md)): Ships JSON logs from Spring Boot Logback -> Logstash -> Elasticsearch (port `9200`) -> Kibana (port `5601`).
+- **CloudWatch Log Shipping** ([`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../labs/frameworks/spring-boot/demo/AWS-CLOUDWATCH/README.md)): Prefer writing local log files and forwarding via CloudWatch Agent / Fluent Bit rather than blocking app threads with synchronous SDK log calls.
 
 ## 4. Best Practices & Common Pitfalls
 
@@ -91,8 +91,8 @@ mysql_global_status_threads_connected       # Active DB connections
 
 ## 5. Repository References
 
-- [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md) — Cloud deployment models, IaaS/PaaS/SaaS, AWS regions/AZs/edge, service catalog, and EC2 basics.
-- [`../../devops/prometheus_mysql/README.md`](../../devops/prometheus_mysql/README.md) and [`../../devops/docker_grafana_prometheus/docker-compose.yml`](../../devops/docker_grafana_prometheus/docker-compose.yml) — Monitoring stack templates.
-- [`../../elasticsearch/spring-boot-elk-git/README.md`](../../elasticsearch/spring-boot-elk-git/README.md) and [`../../elasticsearch/elasticsearch-cheatsheet.md`](../../elasticsearch/elasticsearch-cheatsheet.md) — ELK stack and Elasticsearch operational cheatsheet.
-- [`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../spring%20boot/demo/AWS-CLOUDWATCH/README.md), [`../../spring%20boot/demo/AWS-S3/README.md`](../../spring%20boot/demo/AWS-S3/README.md), [`../../spring%20boot/demo/AWS-SQS/README.md`](../../spring%20boot/demo/AWS-SQS/README.md) — Spring Boot AWS integration demos.
+- [`../../aws/AwsForBeginner.md`](../../labs/devops/aws/AwsForBeginner.md) — Cloud deployment models, IaaS/PaaS/SaaS, AWS regions/AZs/edge, service catalog, and EC2 basics.
+- [`../../devops/prometheus_mysql/README.md`](../../labs/devops/observability/prometheus_mysql/README.md) and [`../../devops/docker_grafana_prometheus/docker-compose.yml`](../../labs/devops/observability/docker_grafana_prometheus/docker-compose.yml) — Monitoring stack templates.
+- [`../../elasticsearch/spring-boot-elk-git/README.md`](../../references/spring-boot-elk-git/README.md) and [`../../elasticsearch/elasticsearch-cheatsheet.md`](../../labs/databases/elasticsearch/elasticsearch-cheatsheet.md) — ELK stack and Elasticsearch operational cheatsheet.
+- [`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../labs/frameworks/spring-boot/demo/AWS-CLOUDWATCH/README.md), [`../../spring%20boot/demo/AWS-S3/README.md`](../../labs/frameworks/spring-boot/demo/AWS-S3/README.md), [`../../spring%20boot/demo/AWS-SQS/README.md`](../../labs/frameworks/spring-boot/demo/AWS-SQS/README.md) — Spring Boot AWS integration demos.
 - [12 — System Design: Architecture & Cloud Patterns](../12-system-design/architecture-and-cloud-patterns.md) — Multi-AZ VPC networking, Security Groups vs NACLs, resilience, and observability.

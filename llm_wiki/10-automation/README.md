@@ -20,9 +20,9 @@
 
 ## Repository Cross-References
 
-- **CI/CD & Build Automation**: [cicd/demo/student-gitlab/.gitlab-ci.yml](../../cicd/demo/student-gitlab/.gitlab-ci.yml) (Maven + Docker + SSH deploy), [Jenkinsfile](../../cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile), and [Makefile](../../docker/angular/AngularDevs2/Makefile) (`docker-compose` up/down automation).
-- **API Mocking & Frontend Test Automation**: [vue3-axios-msw](../../vuejs/vue3-axios-msw/) ([handlers.js](../../vuejs/vue3-axios-msw/src/mocks/handlers.js)) uses Mock Service Worker (MSW) to intercept HTTP traffic deterministically.
-- **Manual-to-Automated QA Transition**: [01.ManualTest.md](../../test/01.ManualTest.md) covers Postman Collection Runner iterations, regression suites, and Selenium/UI automation targets.
+- **CI/CD & Build Automation**: [cicd/demo/student-gitlab/.gitlab-ci.yml](../../labs/devops/cicd/demo/student-gitlab/.gitlab-ci.yml) (Maven + Docker + SSH deploy), [Jenkinsfile](../../labs/devops/cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile), and [Makefile](../../labs/devops/docker/angular/AngularDevs2/Makefile) (`docker-compose` up/down automation).
+- **API Mocking & Frontend Test Automation**: [vue3-axios-msw](../../labs/frameworks/vue/vue3-axios-msw/) ([handlers.js](../../labs/frameworks/vue/vue3-axios-msw/src/mocks/handlers.js)) uses Mock Service Worker (MSW) to intercept HTTP traffic deterministically.
+- **Manual-to-Automated QA Transition**: [01.ManualTest.md](../../labs/testing/manual-testing/01.ManualTest.md) covers Postman Collection Runner iterations, regression suites, and Selenium/UI automation targets.
 
 ## Related Wiki Domains
 

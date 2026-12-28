@@ -8,8 +8,8 @@ Engineering reference covering modern web UI frameworks, state/data-fetching pat
 
 | Page | Scope | Repo Cross-References |
 |---|---|---|
-| [Frontend Frameworks](./frontend-frameworks.md) | React, Next.js 15 App Router, Vue 3 Composition API/Pinia/MSW, Angular, Svelte, Tailwind CSS | [vuejs/](../../vuejs/), [ai_editor/nextjs15-starter/](../../ai_editor/nextjs15-starter/), [docker/react/](../../docker/react/), [docker/angular/](../../docker/angular/) |
-| [Backend Frameworks](./backend-frameworks.md) | Spring Boot 3 (JPA, WebFlux, Keycloak, Actuator), FastAPI, Django, Express/NestJS, Gin/Fiber, Axum, .NET | [spring%20boot/](../../spring%20boot/), [docker/fastapi/](../../docker/fastapi/), [docker/django/](../../docker/django/), [microservices/](../../microservices/) |
+| [Frontend Frameworks](./frontend-frameworks.md) | React, Next.js 15 App Router, Vue 3 Composition API/Pinia/MSW, Angular, Svelte, Tailwind CSS | [vuejs/](../../labs/frameworks/vue/), [ai_editor/nextjs15-starter/](../../references/nextjs15-starter/), [docker/react/](../../labs/devops/docker/react/), [docker/angular/](../../labs/devops/docker/angular/) |
+| [Backend Frameworks](./backend-frameworks.md) | Spring Boot 3 (JPA, WebFlux, Keycloak, Actuator), FastAPI, Django, Express/NestJS, Gin/Fiber, Axum, .NET | [spring%20boot/](../../labs/frameworks/spring-boot/), [docker/fastapi/](../../labs/devops/docker/fastapi/), [docker/django/](../../labs/devops/docker/django/), [microservices/](../../labs/architecture/microservices/) |
 
 ## Full-Stack Decision Matrix
 
@@ -22,9 +22,9 @@ Engineering reference covering modern web UI frameworks, state/data-fetching pat
 
 ## Cross-Cutting Architecture Rules
 
-1. **Separate API clients from UI components**: Centralize Axios/fetch instances, auth token refresh interceptors, and normalized error handling in a service layer (see [vuejs/vue3-axios-msw/](../../vuejs/vue3-axios-msw/)).
-2. **Enforce layered boundaries on the backend**: Controllers handle HTTP serialization/validation, Services own business logic and `@Transactional` boundaries, Repositories own persistence ([Service%20Call%20Services.md](../../spring%20boot/Service%20Call%20Services.md)).
-3. **Containerize consistently**: Pair frontend static builds (Nginx multi-stage Dockerfiles) with stateless backend containers ([docker/](../../docker/)).
+1. **Separate API clients from UI components**: Centralize Axios/fetch instances, auth token refresh interceptors, and normalized error handling in a service layer (see [vuejs/vue3-axios-msw/](../../labs/frameworks/vue/vue3-axios-msw/)).
+2. **Enforce layered boundaries on the backend**: Controllers handle HTTP serialization/validation, Services own business logic and `@Transactional` boundaries, Repositories own persistence ([Service%20Call%20Services.md](../../labs/frameworks/spring-boot/Service%20Call%20Services.md)).
+3. **Containerize consistently**: Pair frontend static builds (Nginx multi-stage Dockerfiles) with stateless backend containers ([docker/](../../labs/devops/docker/)).
 
 ## Related Domains
 

@@ -34,12 +34,12 @@ Get-ChildItem -Path ".\llm_wiki" -Filter "*.md" -Recurse |
 
 | Runner | Ecosystem | Core File | Common Commands |
 |---|---|---|---|
-| **Make** | Polyglot / Docker / DevOps | `Makefile` | `make up`, `make down` (see [Makefile](../../docker/angular/AngularDevs2/Makefile)) |
+| **Make** | Polyglot / Docker / DevOps | `Makefile` | `make up`, `make down` (see [Makefile](../../labs/devops/docker/angular/AngularDevs2/Makefile)) |
 | **Maven** | Java / Spring Boot | `pom.xml` | `./mvnw clean verify`, `./mvnw -DskipTests package` |
-| **Gradle** | Java / Kotlin / Android | `build.gradle` / `.kts` | `./gradlew test`, `./gradlew bootJar` (see [SpringBootOpenAI](../../spring%20boot/spring-boot-all/SpringBootOpenAI/)) |
+| **Gradle** | Java / Kotlin / Android | `build.gradle` / `.kts` | `./gradlew test`, `./gradlew bootJar` (see [SpringBootOpenAI](../../references/SpringBootOpenAI/)) |
 | **npm / pnpm** | Node.js / Frontend | `package.json` | `npm ci`, `npm run lint && npm run build` |
 
-In CI pipelines such as [.gitlab-ci.yml](../../cicd/demo/student-gitlab/.gitlab-ci.yml) and [Jenkinsfile](../../cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile), always invoke wrapper scripts (`./mvnw`, `./gradlew`) or `npm ci` so builds are reproducible across developer laptops and CI runners.
+In CI pipelines such as [.gitlab-ci.yml](../../labs/devops/cicd/demo/student-gitlab/.gitlab-ci.yml) and [Jenkinsfile](../../labs/devops/cicd/jenkins-github-spring-maven-docker/spring-maven/Jenkinsfile), always invoke wrapper scripts (`./mvnw`, `./gradlew`) or `npm ci` so builds are reproducible across developer laptops and CI runners.
 
 ## Workflow Orchestration: n8n vs Zapier vs Temporal
 

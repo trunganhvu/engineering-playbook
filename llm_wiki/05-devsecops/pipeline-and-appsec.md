@@ -16,7 +16,7 @@ Pipeline and application security ("shift-left" AppSec) automates vulnerability 
 
 ### SonarQube + JaCoCo Maven Quality Gate
 
-Synthesized from [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml):
+Synthesized from [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-sonarqube/pom.xml):
 
 ```bash
 # Run unit tests with JaCoCo coverage and push static analysis to SonarQube
@@ -52,21 +52,21 @@ cosign verify ghcr.io/org/api@sha256:... --certificate-identity-regexp=".*" --ce
 
 ### Repository Case Study 1: Java Inner-Class Data Exposure
 
-Synthesized from [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md):
+Synthesized from [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../labs/languages/java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md):
 
 - **Vulnerability**: Non-static member inner classes in Java retain an implicit synthetic reference (`this$0`) to the enclosing instance and compile package-private synthetic accessors to read outer `private` fields (e.g., `accountOwnerSSN`, `balance`).
 - **Fix**: Avoid non-static inner classes around sensitive state; prefer `private static class` (no outer instance reference) or pass only the minimal required value into a local helper.
 
 ### Repository Case Study 2: Role-Aware PII & Log Masking
 
-Synthesized from [`../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java`](../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java):
+Synthesized from [`../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java):
 
 - **Pattern**: A custom `@MaskingData(allowedRoles = {"ADMIN"})` Jackson `ContextualSerializer` inspects `SecurityContextHolder` authorities at serialization time and masks all but the last 4 characters (`data.replaceAll(".(?=.{4})", "X")`) for unauthorized callers.
 - **Takeaway**: Combine DTO-level serialization masking with structured log redaction so sensitive fields (SSN, tokens, PANs) never leak to ELK or CloudWatch.
 
 ## 4. Secrets Management Rules
 
-1. **Never store secrets in source files or `application.properties`**: Notice how [`../../spring%20boot/demo/AWS-S3/README.md`](../../spring%20boot/demo/AWS-S3/README.md) warns where properties sit; in production, inject secrets via IAM Roles for Service Accounts (IRSA), Vault, or AWS Secrets Manager.
+1. **Never store secrets in source files or `application.properties`**: Notice how [`../../spring%20boot/demo/AWS-S3/README.md`](../../labs/frameworks/spring-boot/demo/AWS-S3/README.md) warns where properties sit; in production, inject secrets via IAM Roles for Service Accounts (IRSA), Vault, or AWS Secrets Manager.
 2. **Short-lived credentials over static keys**: Use OIDC federation from GitHub Actions / GitLab CI to cloud IAM instead of long-lived access keys.
 3. **Automated rotation**: Design apps to reload rotated DB passwords or API keys without manual restarts.
 
@@ -78,7 +78,7 @@ Synthesized from [`../../spring%20boot/spring-boot-all/spring-boot-mask-sensitiv
 
 ## 6. Repository References
 
-- [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml) — Maven SonarQube scanner + JaCoCo coverage configuration.
-- [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md) — Java non-static inner class sensitive-data leak analysis and static/local refactoring.
-- [`../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java`](../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java) — Annotation-driven Jackson PII masking.
-- [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../cicd/demo/student-gitlab/.gitlab-ci.yml) — CI pipeline variables and registry authentication patterns.
+- [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-sonarqube/pom.xml) — Maven SonarQube scanner + JaCoCo coverage configuration.
+- [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../labs/languages/java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md) — Java non-static inner class sensitive-data leak analysis and static/local refactoring.
+- [`../../spring%20boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-mask-sensitive-log-annotation-security/src/main/java/org/anhvt/springbootmasksensitivelogannotationsecurity/annotation/MaskingDataSerializer.java) — Annotation-driven Jackson PII masking.
+- [`../../cicd/demo/student-gitlab/.gitlab-ci.yml`](../../labs/devops/cicd/demo/student-gitlab/.gitlab-ci.yml) — CI pipeline variables and registry authentication patterns.

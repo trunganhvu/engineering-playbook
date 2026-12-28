@@ -20,10 +20,10 @@
 
 ## Repository Cross-References
 
-- **Agile & PMI-ACP Study Library**: [pmi/acp/PMIACP/](../../pmi/acp/PMIACP/) contains Agile Practice Guide, Scrum/Kanban guides, User Stories Applied, and PMI-ACP domain decks (Value-Driven Delivery, Stakeholder Engagement, Adaptive Planning).
-- **Project Planning & Management**: [WBS.xlsm](../../management/WBS.xlsm) for Work Breakdown Structure decomposition; [mba/](../../mba/) and [TCDN/README.md](../../mba/TCDN/README.md) for organizational management principles, DCF/ROI, and financial decision tradeoffs.
-- **QA & Testing Playbook**: [01.ManualTest.md](../../test/01.ManualTest.md) details UT/IT/ST/UAT phases, black-box test design techniques, batch-job verification, and Postman collection runs.
-- **Architecture & Messaging**: [KafkaVsRabbitMQ.md](../../microservices/KafkaVsRabbitMQ.md) and [spring-boot-test](../../spring%20boot/spring-boot-all/spring-boot-test/).
+- **Agile & PMI-ACP Study Library**: [pmi/acp/PMIACP/](../../local/pmi-acp-materials/) contains Agile Practice Guide, Scrum/Kanban guides, User Stories Applied, and PMI-ACP domain decks (Value-Driven Delivery, Stakeholder Engagement, Adaptive Planning).
+- **Project Planning & Management**: [WBS.xlsm](../../labs/management/project-management/WBS.xlsm) for Work Breakdown Structure decomposition; [mba/](../../labs/management/mba/) and [TCDN/README.md](../../labs/management/mba/TCDN/README.md) for organizational management principles, DCF/ROI, and financial decision tradeoffs.
+- **QA & Testing Playbook**: [01.ManualTest.md](../../labs/testing/manual-testing/01.ManualTest.md) details UT/IT/ST/UAT phases, black-box test design techniques, batch-job verification, and Postman collection runs.
+- **Architecture & Messaging**: [KafkaVsRabbitMQ.md](../../labs/architecture/microservices/KafkaVsRabbitMQ.md) and [spring-boot-test](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-test/).
 
 ## Related Wiki Domains
 

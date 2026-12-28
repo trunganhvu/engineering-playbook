@@ -40,11 +40,11 @@ Always separate **functional requirements** (user-facing APIs, workflows) from *
 
 - **Cache stampede / thundering herd**: Hot key expires and thousands of requests hit the DB simultaneously; mitigate with **TTL jitter**, single-flight request coalescing, or background refresh.
 - **Cache penetration**: Repeated queries for non-existent IDs bypass cache; cache short-lived negative (`null`) markers or front lookups with a Bloom filter.
-- **Cache avalanche**: Mass simultaneous expiration; randomize TTL windows and deploy Redis Sentinel/Cluster (see [`../../docker/redis/`](../../docker/redis/)).
+- **Cache avalanche**: Mass simultaneous expiration; randomize TTL windows and deploy Redis Sentinel/Cluster (see [`../../docker/redis/`](../../labs/devops/docker/redis/)).
 
 ## 4. Database Replication, Partitioning & Consistency
 
-- **Primary–Replica replication**: Scale read-heavy traffic (`SELECT`s) across replicas; watch **replication lag** (route read-your-own-writes requests to primary briefly after mutations). See [`../../docker/mysql/`](../../docker/mysql/) and [`../../docker/postgre/`](../../docker/postgre/).
+- **Primary–Replica replication**: Scale read-heavy traffic (`SELECT`s) across replicas; watch **replication lag** (route read-your-own-writes requests to primary briefly after mutations). See [`../../docker/mysql/`](../../labs/devops/docker/mysql/) and [`../../docker/postgre/`](../../labs/devops/docker/postgre/).
 - **Vertical partitioning**: Split wide tables or separate domains into distinct databases/services.
 - **Horizontal sharding**: Partition rows across nodes via **range**, **hash**, or **directory** keys; prefer **consistent hashing** with virtual nodes so adding/removing nodes moves only `~K/N` keys.
 - **Hot-key / jumbo shard**: High-cardinality composite keys or salted suffixes prevent one celebrity tenant/item from saturating a single shard.
@@ -57,7 +57,7 @@ Always separate **functional requirements** (user-facing APIs, workflows) from *
 ## 5. Traffic Protection & Async Decoupling
 
 - **Rate limiting algorithms**: **Token Bucket** (allows controlled bursts), **Leaky Bucket** (smooth constant outflow), **Fixed Window** (simple, burst spike at boundary), **Sliding Window Log/Counter** (smooth edge accuracy at moderate memory cost).
-- **Queues & backpressure**: Decouple bursty writers from slower downstream processors via brokers/streams ([`../../microservices/KafkaVsRabbitMQ.md`](../../microservices/KafkaVsRabbitMQ.md)); bound queue depth, expose consumer lag metrics, and attach a **Dead-Letter Queue (DLQ)** for poison messages.
+- **Queues & backpressure**: Decouple bursty writers from slower downstream processors via brokers/streams ([`../../microservices/KafkaVsRabbitMQ.md`](../../labs/architecture/microservices/KafkaVsRabbitMQ.md)); bound queue depth, expose consumer lag metrics, and attach a **Dead-Letter Queue (DLQ)** for poison messages.
 - **Idempotency**: Require client-generated `Idempotency-Key` headers for retried writes/payments and store deduplication tokens atomically alongside business state updates.
 
 ## Cross-References

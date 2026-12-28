@@ -10,18 +10,18 @@ Reference guide for service decomposition, distributed data consistency, cloud V
 |---|---|---|---|
 | **Modular Monolith** | Simple deploy, local ACID transactions, easy refactors, low latency | Single scaling unit, shared runtime blast radius | Early/mid products and small-to-medium engineering teams |
 | **Microservices** | Independent deploy/scale, polyglot stacks, fault isolation | Network latency, distributed transactions, ops/observability overhead | Large orgs with stable bounded contexts and distinct scaling needs |
-| **Event-Driven** | Temporal decoupling, spike buffering, replayable audit stream | Eventual consistency, harder distributed tracing/debugging | Cross-service async workflows ([`../../microservices/KafkaVsRabbitMQ.md`](../../microservices/KafkaVsRabbitMQ.md)) |
+| **Event-Driven** | Temporal decoupling, spike buffering, replayable audit stream | Eventual consistency, harder distributed tracing/debugging | Cross-service async workflows ([`../../microservices/KafkaVsRabbitMQ.md`](../../labs/architecture/microservices/KafkaVsRabbitMQ.md)) |
 
 ### Edge, Gateway & Distributed Consistency
 
-- **API Gateway / BFF (Backend for Frontend)**: Terminate TLS, validate JWT/OIDC tokens, apply per-route rate limits, aggregate downstream responses, and inject correlation IDs ([`../../spring%20boot/spring-boot-all/spring-cloud-gateway/`](../../spring%20boot/spring-boot-all/spring-cloud-gateway/)).
+- **API Gateway / BFF (Backend for Frontend)**: Terminate TLS, validate JWT/OIDC tokens, apply per-route rate limits, aggregate downstream responses, and inject correlation IDs ([`../../spring%20boot/spring-boot-all/spring-cloud-gateway/`](../../labs/frameworks/spring-boot/spring-boot-all/spring-cloud-gateway/)).
 - **Transactional Outbox**: Commit domain state and an `outbox` event row inside one local DB transaction; a relay (polling or CDC via Debezium) publishes to Kafka/RabbitMQ so DB writes and events never diverge.
 - **Saga Pattern**: Replace fragile 2PC distributed locks across microservices with local transactions plus **compensating actions** (choreography via events for simple chains; orchestration via state machine/Temporal for complex multi-step flows).
-- **Service-to-service calls**: Keep synchronous fan-out shallow, pass deadlines, and prefer async messaging for non-blocking side effects (see [`../../spring%20boot/Service%20Call%20Services.md`](../../spring%20boot/Service%20Call%20Services.md)).
+- **Service-to-service calls**: Keep synchronous fan-out shallow, pass deadlines, and prefer async messaging for non-blocking side effects (see [`../../spring%20boot/Service%20Call%20Services.md`](../../labs/frameworks/spring-boot/Service%20Call%20Services.md)).
 
 ## 2. Cloud VPC & Multi-AZ 3-Tier Networking (AWS)
 
-Grounded in [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md): an **Amazon VPC** spans a single Region (`10.0.0.0/16` = 65,536 IPs). Each **Subnet** sits inside one **Availability Zone (AZ)**, and AWS reserves **5 IP addresses** per subnet (network, router `.1`, DNS `.2`, future `.3`, broadcast).
+Grounded in [`../../aws/AwsForBeginner.md`](../../labs/devops/aws/AwsForBeginner.md): an **Amazon VPC** spans a single Region (`10.0.0.0/16` = 65,536 IPs). Each **Subnet** sits inside one **Availability Zone (AZ)**, and AWS reserves **5 IP addresses** per subnet (network, router `.1`, DNS `.2`, future `.3`, broadcast).
 
 ```text
 Region (VPC 10.0.0.0/16)
@@ -56,7 +56,7 @@ Region (VPC 10.0.0.0/16)
 
 - **Timeouts**: Always configure connect and read timeouts on every network call; missing timeouts exhaust thread pools under brownouts.
 - **Retries with exponential backoff + jitter**: Retry only **idempotent** operations and transient failures (`429`, `502`, `503`, `504`); cap attempts to prevent retry storms.
-- **Circuit Breaker**: Stop calling failing dependencies after an error-rate threshold and fail fast / degrade gracefully ([`../../spring%20boot/spring-boot-all/spring-boot-circuit-breaker/`](../../spring%20boot/spring-boot-all/spring-boot-circuit-breaker/)).
+- **Circuit Breaker**: Stop calling failing dependencies after an error-rate threshold and fail fast / degrade gracefully ([`../../spring%20boot/spring-boot-all/spring-boot-circuit-breaker/`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-circuit-breaker/)).
 - **Bulkheads**: Isolate thread pools, connection pools, and queues per dependency so one slow downstream service cannot starve unrelated endpoints.
 
 ## 5. Observability & Diagnostics

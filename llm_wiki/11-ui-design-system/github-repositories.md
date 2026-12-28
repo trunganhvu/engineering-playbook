@@ -48,7 +48,7 @@ Curated map of widely adopted open-source design system repositories, headless p
 | [`chakra-ui/chakra-ui`](https://github.com/chakra-ui/chakra-ui) | React / Next.js | Fast accessible React apps with ergonomic style props | — |
 | [`mantinedev/mantine`](https://github.com/mantinedev/mantine) | React | Full-featured dashboards (components + hooks + forms) | — |
 | [`ant-design/ant-design`](https://github.com/ant-design/ant-design) | React | Data-heavy back-office/admin portals & complex tables | — |
-| [`primefaces/primevue`](https://github.com/primefaces/primevue) | Vue 3 | Enterprise Vue apps (**security fixes only**, issues read-only; `<= v4` stays MIT forever, while **PrimeVue 5+** moves to [PrimeUI](https://primeui.dev/nextchapter)'s non-OSS Community/Commercial license — free only under eligibility caps) | Used in all 5 [`../../vuejs/`](../../vuejs/) apps (v3 & v4) |
+| [`primefaces/primevue`](https://github.com/primefaces/primevue) | Vue 3 | Enterprise Vue apps (**security fixes only**, issues read-only; `<= v4` stays MIT forever, while **PrimeVue 5+** moves to [PrimeUI](https://primeui.dev/nextchapter)'s non-OSS Community/Commercial license — free only under eligibility caps) | Used in all 5 [`../../vuejs/`](../../labs/frameworks/vue/) apps (v3 & v4) |
 | [`nuxt/ui`](https://github.com/nuxt/ui) | Vue / Nuxt | Typed accessible UI on Reka UI + Tailwind Variants | Natural upgrade path for Tailwind + Vue |
 | [`vuetifyjs/vuetify`](https://github.com/vuetifyjs/vuetify) | Vue | Material Design apps with complete layout scaffolding | — |
 | [`element-plus/element-plus`](https://github.com/element-plus/element-plus) | Vue 3 | Desktop admin dashboards and CRUD-heavy back offices | — |
@@ -96,6 +96,6 @@ Curated map of widely adopted open-source design system repositories, headless p
 - **Learning accessible keyboard/ARIA internals**: Read `adobe/react-spectrum` (React Aria), `mui/base-ui`, `ariakit/ariakit`, and `radix-ui/primitives`.
 - **Scaling multi-brand tokens to web + mobile**: Combine `tokens-studio/figma-plugin` + `style-dictionary/style-dictionary` (`v5.8+`) or `terrazzoapp/terrazzo`.
 - **Studying real SSR performance & CSS governance**: Inspect `primer/react`, `primer/primitives`, and `chakra-ui/panda` or `vanilla-extract-css/vanilla-extract`.
-- **Shipping a React SaaS quickly**: Start with `shadcn-ui/ui` (`Base UI` default; `-b radix` to match [`../../ai_editor/nextjs15-starter/`](../../ai_editor/nextjs15-starter/)) and lock down custom changes early.
-- **Shipping a Vue 3 enterprise app**: Compare `primefaces/primevue` (already in [`../../vuejs/`](../../vuejs/); `<= v4` stays MIT security-only on GitHub, **PrimeVue 5+** uses [PrimeUI](https://primeui.dev/nextchapter) Community/Commercial licensing) against `nuxt/ui` or `unovue/shadcn-vue`.
+- **Shipping a React SaaS quickly**: Start with `shadcn-ui/ui` (`Base UI` default; `-b radix` to match [`../../ai_editor/nextjs15-starter/`](../../references/nextjs15-starter/)) and lock down custom changes early.
+- **Shipping a Vue 3 enterprise app**: Compare `primefaces/primevue` (already in [`../../vuejs/`](../../labs/frameworks/vue/); `<= v4` stays MIT security-only on GitHub, **PrimeVue 5+** uses [PrimeUI](https://primeui.dev/nextchapter) Community/Commercial licensing) against `nuxt/ui` or `unovue/shadcn-vue`.
 - **Cross-framework custom elements**: Prefer `shoelace-style/webawesome` or `adobe/spectrum-web-components` over archived Shoelace or maintenance-mode Material Web.

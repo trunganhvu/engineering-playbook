@@ -2,7 +2,7 @@
 
 > [Wiki Home](../README.md) / [Programming Languages](./README.md) / **Python**
 
-Python is a dynamically typed, garbage-collected language prized for readability, rapid prototyping, data science, ML ecosystems, and async web backends. In this repository, [python/](../../python/) is an empty placeholder directory while active Python examples live in [docker/fastapi/](../../docker/fastapi/), [docker/django/](../../docker/django/), and [docker/python-postgresql/](../../docker/python-postgresql/).
+Python is a dynamically typed, garbage-collected language prized for readability, rapid prototyping, data science, ML ecosystems, and async web backends. In this repository, [python/](../../labs/devops/docker/) is an empty placeholder directory while active Python examples live in [docker/fastapi/](../../labs/devops/docker/fastapi/), [docker/django/](../../labs/devops/docker/django/), and [docker/python-postgresql/](../../labs/devops/docker/python-postgresql/).
 
 ## Environment & Packaging Cheat-Sheet
 
@@ -68,7 +68,7 @@ async def fetch_all(urls: list[str]) -> list[int]:
 - **Late-Binding Closures**: Loop lambdas `[lambda: i for i in range(3)]` all capture the final `i` (`2`); bind via default arg `lambda i=i: i`.
 - **Blocking the Event Loop**: Never call `time.sleep()` or synchronous `requests.get()` inside an `async def` endpoint; use `await asyncio.sleep()` or `httpx.AsyncClient`.
 - **Use `pathlib.Path` & explicit UTF-8**: Prefer `Path("data.txt").read_text(encoding="utf-8")` over raw OS path concatenation and platform-default encodings.
-- **Pin Dependencies**: Commit `uv.lock` or `requirements.txt` with exact hashes/versions for reproducible Docker builds ([docker/fastapi/Dockerfile](../../docker/fastapi/Dockerfile)).
+- **Pin Dependencies**: Commit `uv.lock` or `requirements.txt` with exact hashes/versions for reproducible Docker builds ([docker/fastapi/Dockerfile](../../labs/devops/docker/fastapi/Dockerfile)).
 
 ## Related Pages
 

@@ -1,0 +1,3 @@
+[client]
+user=<mysql_exporter_user>
+password=<your_mysql_password>

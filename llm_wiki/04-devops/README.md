@@ -8,9 +8,9 @@ DevOps bridges software development and production operations through version co
 
 | Topic | Focus Areas | Primary Repo References |
 |---|---|---|
-| [Linux, Git & CI/CD](./linux-git-cicd.md) | Shell workflows, Git internals/branching/recovery, SSH setup, Jenkins & GitLab CI pipelines | [`../../git/`](../../git/), [`../../cicd/`](../../cicd/) |
-| [Containers & Orchestration](./containers-and-orchestration.md) | Multi-stage Dockerfiles, `jlink` slim JREs, Docker Compose stacks, Swarm vs Kubernetes | [`../../docker/`](../../docker/), [`../../docker/docker-swarm/`](../../docker/docker-swarm/) |
-| [Cloud, IaC & Observability](./cloud-iac-observability.md) | AWS compute/storage/network fundamentals, Terraform & Ansible, GitOps, Prometheus/Grafana & ELK | [`../../aws/`](../../aws/), [`../../devops/`](../../devops/), [`../../elasticsearch/`](../../elasticsearch/) |
+| [Linux, Git & CI/CD](./linux-git-cicd.md) | Shell workflows, Git internals/branching/recovery, SSH setup, Jenkins & GitLab CI pipelines | [`../../git/`](../../labs/devops/git/), [`../../cicd/`](../../labs/devops/cicd/) |
+| [Containers & Orchestration](./containers-and-orchestration.md) | Multi-stage Dockerfiles, `jlink` slim JREs, Docker Compose stacks, Swarm vs Kubernetes | [`../../docker/`](../../labs/devops/docker/), [`../../docker/docker-swarm/`](../../labs/devops/docker/docker-swarm/) |
+| [Cloud, IaC & Observability](./cloud-iac-observability.md) | AWS compute/storage/network fundamentals, Terraform & Ansible, GitOps, Prometheus/Grafana & ELK | [`../../aws/`](../../labs/devops/aws/), [`../../devops/`](../../labs/devops/observability/), [`../../elasticsearch/`](../../labs/databases/elasticsearch/) |
 
 ## DevOps Delivery Loop
 

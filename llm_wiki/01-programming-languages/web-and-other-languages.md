@@ -6,7 +6,7 @@ Beyond JVM, Python, and systems languages, modern engineering stacks rely heavil
 
 ## JavaScript & TypeScript
 
-Repository note [===%20vs%20==.md](../../javascript/===%20vs%20==.md) benchmarks JavaScript equality operators:
+Repository note [===%20vs%20==.md](../../labs/languages/javascript/%3D%3D%3D%20vs%20%3D%3D.md) benchmarks JavaScript equality operators:
 - **Abstract equality (`==`)**: Inspects types, performs implicit type coercion (`5 == '5'`, `null == undefined`, `0 == false`), then compares.
 - **Strict equality (`===`)**: Compares type first and returns `false` immediately on mismatch—both safer against coercion bugs and measurably faster (benchmark in repo: `3.36 ms` for `===` vs `24.89 ms` for `==` over 1M iterations).
 - **Rule**: Always use `===` and `!==` (except intentional `x == null` checks if team style permits, though explicit `x === null || x === undefined` is clearer).
@@ -43,7 +43,7 @@ type ApiState<T> =
 
 ## SQL as a Declarative Language
 
-Cross-reference [sql/](../../sql/) and [RDBMS & SQL](../03-database/rdbms-sql.md):
+Cross-reference [sql/](../../labs/databases/sql/) and [RDBMS & SQL](../03-database/rdbms-sql.md):
 - **Execution order** (logical): `FROM` / `JOIN` -> `WHERE` -> `GROUP BY` -> `HAVING` -> `SELECT` -> `DISTINCT` -> `ORDER BY` -> `LIMIT/OFFSET`.
 - **Dialects**: ANSI SQL core is shared, but PostgreSQL enforces strict type casting (`::int`), MySQL uses backticks and `LIMIT`, Oracle uses `ROWNUM`/`FETCH FIRST` and PL/SQL, and SQL Server uses T-SQL (`TOP`, `NVARCHAR`, `TempDB`).
 

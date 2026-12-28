@@ -8,11 +8,11 @@ A concise engineering reference comparing paradigms, type systems, memory manage
 
 | Page | Languages Covered | Repo Cross-References |
 |---|---|---|
-| [Java](./java.md) | Java 8–21+ LTS, JVM tools, Collections, Streams, Concurrency, SOLID & GoF | [java/](../../java/), [spring%20boot/](../../spring%20boot/) |
+| [Java](./java.md) | Java 8–21+ LTS, JVM tools, Collections, Streams, Concurrency, SOLID & GoF | [java/](../../labs/languages/java/), [spring%20boot/](../../labs/frameworks/spring-boot/) |
 | [C and C++](./c-and-cpp.md) | C11/C17, Modern C++17/20/23, pointers, RAII, smart pointers, STL, CMake | Systems & native toolchain baseline |
-| [Python](./python.md) | Python 3.12+, data model, typing, `uv`/venv, async/await, GIL & multiprocessing | [python/](../../python/), [docker/fastapi/](../../docker/fastapi/), [docker/django/](../../docker/django/) |
+| [Python](./python.md) | Python 3.12+, data model, typing, `uv`/venv, async/await, GIL & multiprocessing | [python/](../../labs/devops/docker/), [docker/fastapi/](../../labs/devops/docker/fastapi/), [docker/django/](../../labs/devops/docker/django/) |
 | [Kotlin, Rust & Go](./kotlin-rust-go.md) | Kotlin coroutines, Rust ownership/borrowing, Go goroutines & channels | Modern backend & systems alternatives |
-| [Web & Other Languages](./web-and-other-languages.md) | JavaScript/TypeScript, C#, SQL dialects, Bash/PowerShell | [javascript/](../../javascript/), [sql/](../../sql/) |
+| [Web & Other Languages](./web-and-other-languages.md) | JavaScript/TypeScript, C#, SQL dialects, Bash/PowerShell | [javascript/](../../labs/languages/javascript/), [sql/](../../labs/databases/sql/) |
 
 ## Language Comparison Matrix
 

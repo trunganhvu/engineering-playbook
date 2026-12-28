@@ -114,7 +114,7 @@ The stable [W3C DTCG `2025.10` specification](https://www.designtokens.org/tr/20
 
 ## 4. Composable Component APIs (`cn()` + CVA + Compound Pattern)
 
-Matches the stack in [`../../ai_editor/nextjs15-starter/`](../../ai_editor/nextjs15-starter/) (Tailwind CSS `3.4.1`, `class-variance-authority`, `clsx`, `tailwind-merge`). Note two Tailwind v3.4 gotchas caught by compiling against that starter: include **`focus-visible:outline`** (without it, `outline-2` emits no `outline-style: solid`), and pair `dark:` utilities with a **`.dark` root class** (because `tailwind.config.ts` sets `darkMode: ["class"]`).
+Matches the stack in [`../../ai_editor/nextjs15-starter/`](../../references/nextjs15-starter/) (Tailwind CSS `3.4.1`, `class-variance-authority`, `clsx`, `tailwind-merge`). Note two Tailwind v3.4 gotchas caught by compiling against that starter: include **`focus-visible:outline`** (without it, `outline-2` emits no `outline-style: solid`), and pair `dark:` utilities with a **`.dark` root class** (because `tailwind.config.ts` sets `darkMode: ["class"]`).
 
 ```tsx
 import * as React from 'react';

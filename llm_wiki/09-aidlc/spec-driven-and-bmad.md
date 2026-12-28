@@ -10,7 +10,7 @@ Ad-hoc "vibe coding" (prompting directly into files without persistent specs) br
 
 ## BMAD-Method Architecture & Agent Roles
 
-Synthesized from [bmad method/portal-project/](../../bmad%20method/portal-project/) and [.bmad-core/user-guide.md](../../bmad%20method/portal-project/.bmad-core/user-guide.md):
+Synthesized from [bmad method/portal-project/](../../labs/ai-engineering/bmad-method/portal-project/) and [.bmad-core/user-guide.md](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/user-guide.md):
 
 | Agent Role | Phase | Core Responsibilities | Primary Output |
 |---|---|---|---|
@@ -32,7 +32,7 @@ Synthesized from [bmad method/portal-project/](../../bmad%20method/portal-projec
 
 ## Greenfield vs Brownfield Workflows
 
-From [working-in-the-brownfield.md](../../bmad%20method/portal-project/.bmad-core/working-in-the-brownfield.md):
+From [working-in-the-brownfield.md](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/working-in-the-brownfield.md):
 
 | Scenario | Recommended Flow | Context Strategy |
 |---|---|---|
@@ -43,7 +43,7 @@ From [working-in-the-brownfield.md](../../bmad%20method/portal-project/.bmad-cor
 
 ## Context & Prompt Engineering in AI IDEs
 
-Examining [core-config.yaml](../../bmad%20method/portal-project/.bmad-core/core-config.yaml), [.cursor/rules/](../../bmad%20method/portal-project/.cursor/rules/), and [.cursorignore](../../ai_editor/nextjs15-starter/.cursorignore):
+Examining [core-config.yaml](../../labs/ai-engineering/bmad-method/portal-project/.bmad-core/core-config.yaml), [.cursor/rules/](../../labs/ai-engineering/bmad-method/portal-project/.cursor/rules/), and [.cursorignore](../../references/nextjs15-starter/.cursorignore):
 
 - **Always-Loaded Architectural Anchors (`devLoadAlwaysFiles`)**: Keep a tiny set of high-signal files (`coding-standards.md`, `tech-stack.md`, `source-tree.md`) always in dev-agent context; load story-specific slices on demand.
 - **Scoped Rules (`.cursor/rules/*.mdc`)**: Partition persona instructions and tech rules by glob/manual trigger (`@pm`, `@architect`, `@dev`, `@qa`) instead of one bloated global prompt.

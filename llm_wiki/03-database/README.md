@@ -2,14 +2,14 @@
 
 > [Wiki Home](../README.md) / **Database**
 
-Data storage architecture reference covering relational database internals, SQL tuning, replication, key-value caching, document/wide-column stores, full-text search, and vector retrieval—synthesizing the notes and Docker topologies in [sql/](../../sql/), [docker/](../../docker/), [elasticsearch/](../../elasticsearch/), and [devops/prometheus_mysql/](../../devops/prometheus_mysql/).
+Data storage architecture reference covering relational database internals, SQL tuning, replication, key-value caching, document/wide-column stores, full-text search, and vector retrieval—synthesizing the notes and Docker topologies in [sql/](../../labs/databases/sql/), [docker/](../../labs/devops/docker/), [elasticsearch/](../../labs/databases/elasticsearch/), and [devops/prometheus_mysql/](../../labs/devops/observability/prometheus_mysql/).
 
 ## Topic Pages
 
 | Page | Scope | Repo Cross-References |
 |---|---|---|
-| [RDBMS & SQL](./rdbms-sql.md) | PostgreSQL vs MySQL, Oracle vs SQL Server, MVCC, Locking, B-Tree/GIN Indexes, `EXPLAIN`, CTEs, Window Functions, Replication | [sql/](../../sql/), [docker/mysql/](../../docker/mysql/), [docker/postgre/](../../docker/postgre/), [devops/prometheus_mysql/](../../devops/prometheus_mysql/) |
-| [NoSQL & Search](./nosql-and-search.md) | Redis data types/TTL/Sentinel, MongoDB, DynamoDB, Cassandra, Elasticsearch/ELK, Vector DBs (`pgvector`, Qdrant) | [docker/redis/](../../docker/redis/), [elasticsearch/](../../elasticsearch/) |
+| [RDBMS & SQL](./rdbms-sql.md) | PostgreSQL vs MySQL, Oracle vs SQL Server, MVCC, Locking, B-Tree/GIN Indexes, `EXPLAIN`, CTEs, Window Functions, Replication | [sql/](../../labs/databases/sql/), [docker/mysql/](../../labs/devops/docker/mysql/), [docker/postgre/](../../labs/devops/docker/postgre/), [devops/prometheus_mysql/](../../labs/devops/observability/prometheus_mysql/) |
+| [NoSQL & Search](./nosql-and-search.md) | Redis data types/TTL/Sentinel, MongoDB, DynamoDB, Cassandra, Elasticsearch/ELK, Vector DBs (`pgvector`, Qdrant) | [docker/redis/](../../labs/devops/docker/redis/), [elasticsearch/](../../labs/databases/elasticsearch/) |
 
 ## Storage Engine Selection Matrix
 

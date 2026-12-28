@@ -1,0 +1,231 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom base styles */
+@layer base {
+  * {
+    @apply m-0 p-0 box-border;
+  }
+
+  body {
+    @apply font-sans bg-gray-50 text-gray-700;
+  }
+}
+
+/* Custom component styles */
+@layer components {
+  /* Layout components */
+  .app-container {
+    @apply flex min-h-screen;
+  }
+
+  .main-content {
+    @apply flex-1 flex flex-col;
+  }
+
+  .content-area {
+    @apply flex-1 p-8 bg-white m-4 rounded-lg shadow-soft;
+  }
+
+  /* Custom PrimeVue overrides */
+  .p-button {
+    @apply rounded-md font-medium;
+  }
+
+  .p-card {
+    @apply rounded-lg shadow-soft;
+  }
+
+  .p-sidebar {
+    @apply bg-gradient-to-br from-secondary-800 to-secondary-700;
+  }
+
+  .p-menubar {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 border-none shadow-soft;
+  }
+
+  /* Input and Password Component Overrides */
+  .p-inputtext {
+    @apply p-2.5;
+  }
+
+  .p-password .p-password-input {
+    @apply p-2.5;
+  }
+
+  /* DataTable Styles */
+  .p-datatable .p-datatable-header {
+    @apply bg-secondary-50 border border-secondary-200;
+  }
+
+  .p-datatable .p-datatable-thead > tr > th {
+    @apply bg-secondary-50 border-b-2 border-secondary-200 font-semibold;
+  }
+
+  /* Dialog Styles */
+  .p-dialog .p-dialog-header {
+    @apply bg-secondary-50 border-b border-secondary-200;
+  }
+
+  .p-dialog .p-dialog-content {
+    @apply p-6;
+  }
+
+  /* Dropdown Styles */
+  .p-dropdown {
+    @apply rounded-md;
+  }
+
+  .p-dropdown .p-dropdown-trigger {
+    @apply rounded-r-md;
+  }
+
+  /* MultiSelect Styles */
+  .p-multiselect {
+    @apply rounded-md;
+  }
+
+  .p-multiselect .p-multiselect-trigger {
+    @apply rounded-r-md;
+  }
+
+  /* Calendar Styles */
+  .p-calendar {
+    @apply rounded-md;
+  }
+
+  .p-calendar .p-inputtext {
+    @apply rounded-l-md;
+  }
+
+  .p-calendar .p-datepicker-trigger {
+    @apply rounded-r-md;
+  }
+
+  /* Tree Styles */
+  .p-tree {
+    @apply border border-secondary-200 rounded-md;
+  }
+
+  .p-tree .p-treenode-content {
+    @apply p-2;
+  }
+
+  .p-tree .p-treenode-content:hover {
+    @apply bg-secondary-50;
+  }
+
+  /* Tag Styles */
+  .p-tag {
+    @apply rounded text-sm;
+  }
+
+  /* Avatar Styles */
+  .p-avatar {
+    @apply rounded-full;
+  }
+
+  /* Badge Styles */
+  .p-badge {
+    @apply rounded-full text-xs;
+  }
+
+  /* Message Styles */
+  .p-message {
+    @apply rounded-md my-2;
+  }
+
+  /* Toast Styles */
+  .p-toast .p-toast-message {
+    @apply rounded-lg shadow-medium;
+  }
+
+  /* ConfirmDialog Styles */
+  .p-confirm-dialog .p-dialog-content {
+    @apply p-6;
+  }
+
+  .p-confirm-dialog .p-dialog-footer {
+    @apply p-4 px-6 border-t border-secondary-200;
+  }
+
+  /* Tooltip Styles */
+  .p-tooltip .p-tooltip-text {
+    @apply rounded text-sm;
+  }
+
+  /* Login page specific styles */
+  .login-container {
+    @apply min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-600 to-primary-700 p-4;
+  }
+
+  .login-card {
+    @apply bg-white rounded-xl shadow-large p-10 w-full max-w-md;
+  }
+
+  .login-header {
+    @apply text-center mb-8;
+  }
+
+  .login-header h1 {
+    @apply text-gray-800 mb-2 text-2xl font-bold;
+  }
+
+  .login-header p {
+    @apply text-gray-600 m-0;
+  }
+
+  .login-form {
+    @apply flex flex-col gap-6;
+  }
+
+  .form-group {
+    @apply flex flex-col gap-2;
+  }
+
+  .form-group label {
+    @apply font-medium text-gray-800;
+  }
+
+  .login-button {
+    @apply mt-4;
+  }
+
+  .divider {
+    @apply text-center relative my-6;
+  }
+
+  .divider::before {
+    @apply content-[''] absolute top-1/2 left-0 right-0 h-px bg-secondary-200;
+  }
+
+  .divider span {
+    @apply bg-white px-4 text-secondary-500 text-sm;
+  }
+
+  .microsoft-button {
+    @apply border-primary-600 text-primary-600;
+  }
+
+  .error-message {
+    @apply mt-4;
+  }
+}
+
+/* Responsive design */
+@layer utilities {
+  @media (max-width: 768px) {
+    .content-area {
+      @apply m-2 p-4;
+    }
+    
+    .p-dialog {
+      @apply w-[95%] m-4;
+    }
+    
+    .p-toast {
+      @apply w-[95%] m-2;
+    }
+  }
+}

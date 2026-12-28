@@ -74,7 +74,7 @@ optimizer.step()
 | **LoRA / QLoRA Fine-Tuning** | Low-rank adapters ($W + BA$) on frozen base weights (4-bit for QLoRA) | Training GPU hours; low serving overhead | Enforcing tone, domain syntax, compact specialized models |
 | **Full Fine-Tuning / Pretraining** | All model weights updated | Very high compute & data curation cost | Domain-specific foundation models |
 
-In JVM microservices, Spring AI abstracts chat completions, multimodal media inputs, and streaming responses behind `OpenAiChatModel` and `OpenAiApi` — see [SpringBootOpenAI](../../spring%20boot/spring-boot-all/SpringBootOpenAI/) and [OpenAiServices.java](../../spring%20boot/spring-boot-all/SpringBootOpenAI/src/main/java/ai/spring/code/services/OpenAiServices.java).
+In JVM microservices, Spring AI abstracts chat completions, multimodal media inputs, and streaming responses behind `OpenAiChatModel` and `OpenAiApi` — see [SpringBootOpenAI](../../references/SpringBootOpenAI/) and [OpenAiServices.java](../../references/SpringBootOpenAI/src/main/java/ai/spring/code/services/OpenAiServices.java).
 
 ## MLOps Lifecycle & Production Serving
 
@@ -82,7 +82,7 @@ In JVM microservices, Spring AI abstracts chat completions, multimodal media inp
 2. **Model Packaging & Optimization**: Export to ONNX/TensorRT or quantize (INT8/FP8/AWQ) and benchmark p95/p99 latency, throughput (tokens/s), and VRAM footprint.
 3. **Serving Patterns**:
    - **Real-Time REST/gRPC**: Continuous batching (vLLM, Triton Inference Server) for GPU utilization.
-   - **Batch / Async**: Scheduled scoring jobs writing predictions to a warehouse or cache (e.g., [spring-batch](../../spring%20boot/spring-boot-all/spring-batch/)).
+   - **Batch / Async**: Scheduled scoring jobs writing predictions to a warehouse or cache (e.g., [spring-batch](../../labs/frameworks/spring-boot/spring-boot-all/spring-batch/)).
 4. **Monitoring & Drift**:
    - **Data / Covariate Drift**: Monitor input feature distribution shifts (PSI, KL divergence, Wasserstein).
    - **Concept Drift & Quality**: Track delayed ground-truth labels, calibration drift, hallucination rates, and automated LLM-as-judge evals.

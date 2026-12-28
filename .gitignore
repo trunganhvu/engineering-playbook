@@ -1,8 +1,40 @@
-### IntelliJ IDEA ###
+### Local & Reference Archives (not committed to this repo) ###
+/local/
+/references/
+
+### Build Outputs & Dependencies ###
+node_modules/
+target/
+build/
+dist/
 out/
 !**/src/main/**/out/
 !**/src/test/**/out/
+.next/
+.gradle/
+__pycache__/
+.venv/
+*.class
+*.war
+*.ear
+
+### Logs, Backups & Runtime Data ###
+*.log
+*~
+mysql-db/
+pgdata/
+
+### Environment & Secret Files ###
+.env
+.env.*
+*.cnf
+!.env.example
+!.env.*.example
+!*.cnf.example
+
+### IntelliJ IDEA ###
 .idea/
+*.iml
 
 ### Eclipse ###
 .apt_generated
@@ -19,15 +51,13 @@ bin/
 ### NetBeans ###
 /nbproject/private/
 /nbbuild/
-/dist/
 /nbdist/
 /.nb-gradle/
 
 ### VS Code ###
 .vscode/
 
-### Mac OS ###
+### OS Artifacts ###
 .DS_Store
-
-### Ignore files ending with ~ ###
-*~
+Thumbs.db
+Desktop.ini

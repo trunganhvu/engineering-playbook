@@ -1,0 +1,28 @@
+import { createApp } from 'vue'
+import { createPinia } from 'pinia'
+import App from './App.vue'
+import router from './router'
+
+// PrimeVue
+import PrimeVue from 'primevue/config'
+import ToastService from 'primevue/toastservice'
+import 'primevue/resources/themes/lara-light-blue/theme.css'
+import 'primevue/resources/primevue.min.css'
+import 'primeicons/primeicons.css'
+
+// MSW for development
+import { setupMockWorker } from './mocks/browser'
+
+// Initialize mock service worker in development
+if (import.meta.env.DEV) {
+  setupMockWorker()
+}
+
+const app = createApp(App)
+
+app.use(createPinia())
+app.use(router)
+app.use(PrimeVue)
+app.use(ToastService)
+
+app.mount('#app')

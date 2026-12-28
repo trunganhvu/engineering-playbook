@@ -22,7 +22,7 @@
 
 ## Message Brokers: Kafka vs RabbitMQ
 
-Synthesizing [KafkaVsRabbitMQ.md](../../microservices/KafkaVsRabbitMQ.md) with distributed systems guarantees:
+Synthesizing [KafkaVsRabbitMQ.md](../../labs/architecture/microservices/KafkaVsRabbitMQ.md) with distributed systems guarantees:
 
 | Dimension | Apache Kafka | RabbitMQ |
 |---|---|---|
@@ -68,7 +68,7 @@ config:
 | **Windowing & Watermarks** | Tumbling/sliding/session with watermarks | Rich event-time, session, CEP, custom triggers/timers |
 | **Sweet Spot** | Large-scale ETL, ML feature backfill, lakehouse compaction | Real-time fraud, stateful stream joins, low-latency pipelines |
 
-For JVM single-service or scheduled batch ingestion (CSV/flat-file to SQL), see [spring-batch](../../spring%20boot/spring-boot-all/spring-batch/) (`Job` -> `Step` -> `ItemReader` / `ItemProcessor` / `ItemWriter` chunks).
+For JVM single-service or scheduled batch ingestion (CSV/flat-file to SQL), see [spring-batch](../../labs/frameworks/spring-boot/spring-boot-all/spring-batch/) (`Job` -> `Step` -> `ItemReader` / `ItemProcessor` / `ItemWriter` chunks).
 
 ## Best Practices & Common Pitfalls
 

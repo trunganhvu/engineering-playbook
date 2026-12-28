@@ -1,0 +1,101 @@
+---
+description: General rules and best practices for AI assistance in frontend development, covering styling, performance, UX, and security.
+globs:
+  - "**/*.js"
+  - "**/*.jsx"
+  - "**/*.ts"
+  - "**/*.tsx"
+  - "**/*.vue"
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.scss"
+  - "**/*.json"
+  - "package.json"
+  - "vite.config.*"
+  - "webpack.config.*"
+  - "tailwind.config.*"
+alwaysApply: true
+---
+# Frontend Development Best Practices for AI
+
+This document outlines key rules and best practices for the AI when assisting with frontend development tasks. Adhering to these guidelines ensures consistency, quality, and maintainability across frontend projects.
+
+---
+
+## 1. Code Style & Standardization
+
+These rules help the AI generate code that's consistent with common frontend project styles, reducing review and refactoring efforts.
+
+-   **Framework API Preference:**
+    -   When generating or modifying code for **Vue.js**, always prioritize the **Composition API** and `<script setup>` syntax for Single File Components.
+    -   For **React**, exclusively use **React Hooks** for functional components; avoid class components unless specifically requested or required by legacy code.
+    -   When applicable, prefer **TypeScript** over JavaScript for type safety and better maintainability.
+
+-   **Naming Conventions:**
+    -   Strictly follow standard naming conventions:
+        -   `camelCase` for variables, functions, and instance properties.
+        -   `PascalCase` for components, classes, and types.
+        -   `kebab-case` for Vue/React component filenames, CSS class names, and folder names where appropriate.
+
+-   **Folder Structure Adherence:**
+    -   When creating new files or components, always place them in their logical and existing project directories.
+    -   Common placements include: `src/components/` for reusable UI components, `src/views/` or `src/pages/` for page-level components, `src/utils/` for utility functions, and `src/store/` for state management files (e.g., Pinia stores, Redux slices).
+
+-   **CSS/Styling Approach:**
+    -   Utilize the project's established styling methodology. If **Tailwind CSS** is configured, prioritize using its utility classes directly in the HTML/JSX/Vue templates.
+    -   If not using Tailwind, prefer **scoped CSS** within Vue Single File Components (`<style scoped>`) or **CSS Modules** in React for component-specific styles to avoid global style conflicts.
+    -   Avoid inline styles for anything beyond simple, dynamic styling.
+
+---
+
+## 2. Performance & Optimization
+
+Frontend performance is crucial for user experience. These rules guide the AI in writing efficient and optimized code.
+
+-   **Efficient Rendering:**
+    -   When working with lists or complex components, always ensure proper keying. Use `:key` with `v-for` in Vue and `key` prop in React lists for efficient updates.
+    -   Suggest or implement memoization techniques (e.g., `React.memo`, `useMemo`, `useCallback` in React) or component caching (`<KeepAlive>` in Vue) for performance-critical areas to minimize unnecessary re-renders.
+
+-   **Lazy Loading & Code Splitting:**
+    -   For large routes or components that aren't critical for initial page load, propose or implement **lazy loading** using dynamic `import()` statements.
+    -   Example for Vue: `const MyView = defineAsyncComponent(() => import('./views/MyView.vue'))`.
+    -   Example for React: `const LazyComponent = React.lazy(() => import('./LazyComponent'))`.
+
+-   **Effective State Management:**
+    -   For complex application states, prioritize centralized state management solutions like **Pinia** (for Vue.js) or **Redux/Zustand** (for React).
+    -   Limit the use of local component state to truly isolated and short-lived data to prevent prop drilling and simplify debugging.
+
+---
+
+## 3. User Experience (UX) & Accessibility (A11y)
+
+Ensuring a positive and inclusive user experience is paramount.
+
+-   **Responsive Design:**
+    -   Always consider **responsive design** principles. Use modern CSS layouts like **Flexbox** and **CSS Grid** along with **media queries** (or framework-specific responsive utilities) to ensure the UI adapts gracefully across various screen sizes and devices.
+
+-   **Accessibility (A11y):**
+    -   Prioritize **web accessibility** when creating UI elements.
+    -   Use **semantic HTML5** elements (e.g., `<nav>`, `<main>`, `<article>`, `<aside>`, `<section>`).
+    -   Provide meaningful **`alt` text** for all images.
+    -   Ensure sufficient **color contrast ratio** for text and interactive elements.
+    -   Apply appropriate **`aria-*` attributes** for dynamic content, interactive widgets, and custom controls to improve screen reader compatibility.
+
+-   **Form Validation & Feedback:**
+    -   When creating forms, include **client-side validation** for user input.
+    -   Provide **clear, immediate, and user-friendly feedback** for validation errors, indicating what went wrong and how to fix it. Avoid generic error messages.
+
+---
+
+## 4. Frontend Security
+
+While backend handles core security, frontend plays a vital role in preventing common client-side vulnerabilities.
+
+-   **Sensitive Data Handling:**
+    -   Never hardcode or store **API keys, authentication tokens, or sensitive user data** directly in the frontend codebase or in insecure client-side storage mechanisms like `localStorage` or `sessionStorage`. Always retrieve such data from a secure backend.
+
+-   **Input Sanitization:**
+    -   When displaying user-generated content or data retrieved from external sources, always **sanitize inputs** to prevent **Cross-Site Scripting (XSS) attacks**.
+    -   Avoid using `v-html` in Vue or `dangerouslySetInnerHTML` in React unless absolutely necessary and the content has been rigorously sanitized server-side or by a trusted library.
+
+---

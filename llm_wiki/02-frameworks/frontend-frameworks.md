@@ -2,21 +2,21 @@
 
 > [Wiki Home](../README.md) / [Frameworks](./README.md) / **Frontend Frameworks**
 
-Modern frontend engineering balances rendering strategy (CSR, SSR, SSG, RSC), reactive state management, type-safe API integration, and bundle size. This repository contains practical templates across [vuejs/](../../vuejs/), [ai_editor/nextjs15-starter/](../../ai_editor/nextjs15-starter/), [ai_editor/vue2-base-project/](../../ai_editor/vue2-base-project/), [docker/react/](../../docker/react/), [docker/vue/](../../docker/vue/), and [docker/angular/](../../docker/angular/).
+Modern frontend engineering balances rendering strategy (CSR, SSR, SSG, RSC), reactive state management, type-safe API integration, and bundle size. This repository contains practical templates across [vuejs/](../../labs/frameworks/vue/), [ai_editor/nextjs15-starter/](../../references/nextjs15-starter/), [ai_editor/vue2-base-project/](../../labs/ai-engineering/ai-editors/vue2-base-project/), [docker/react/](../../labs/devops/docker/react/), [docker/vue/](../../labs/devops/docker/vue/), and [docker/angular/](../../labs/devops/docker/angular/).
 
 ## Framework Comparison Matrix
 
 | Framework | Reactivity Model | Rendering Modes | State & Ecosystem | Repo Examples |
 |---|---|---|---|---|
-| **React 19** | Virtual DOM + hooks (`useState`, `useEffect`, Compiler) | CSR (Vite), SSR/RSC via Next.js | Redux Toolkit, Zustand, TanStack Query | [docker/react/](../../docker/react/) |
-| **Next.js 15** | React Server Components + Client boundaries | SSR, SSG, ISR, Streaming | App Router, Server Actions, `jose`, Tailwind | [ai_editor/nextjs15-starter/](../../ai_editor/nextjs15-starter/) |
-| **Vue 3** | Fine-grained ES Proxy (`ref`, `reactive`, `computed`) | CSR (Vite), SSR (Nuxt 3) | Pinia, Vue Router, Composables, PrimeVue | [vuejs/vue3-project/](../../vuejs/vue3-project/), [vuejs/vue3-axios-msw/](../../vuejs/vue3-axios-msw/) |
-| **Angular 17+** | Signals + Zone.js / Zoneless change detection | CSR, SSR + Hydration | Built-in DI, RxJS, NgRx, CLI schematics | [docker/angular/](../../docker/angular/) |
+| **React 19** | Virtual DOM + hooks (`useState`, `useEffect`, Compiler) | CSR (Vite), SSR/RSC via Next.js | Redux Toolkit, Zustand, TanStack Query | [docker/react/](../../labs/devops/docker/react/) |
+| **Next.js 15** | React Server Components + Client boundaries | SSR, SSG, ISR, Streaming | App Router, Server Actions, `jose`, Tailwind | [ai_editor/nextjs15-starter/](../../references/nextjs15-starter/) |
+| **Vue 3** | Fine-grained ES Proxy (`ref`, `reactive`, `computed`) | CSR (Vite), SSR (Nuxt 3) | Pinia, Vue Router, Composables, PrimeVue | [vuejs/vue3-project/](../../labs/frameworks/vue/vue3-project/), [vuejs/vue3-axios-msw/](../../labs/frameworks/vue/vue3-axios-msw/) |
+| **Angular 17+** | Signals + Zone.js / Zoneless change detection | CSR, SSR + Hydration | Built-in DI, RxJS, NgRx, CLI schematics | [docker/angular/](../../labs/devops/docker/angular/) |
 | **Svelte 5** | Compile-time runes (`$state`, `$derived`, `$effect`) | CSR, SSR (SvelteKit) | Tiny runtime, built-in transitions & stores | Lightweight alternative |
 
 ## Vue 3 Architecture Pattern (from `vue3-axios-msw`)
 
-The [vuejs/vue3-axios-msw/](../../vuejs/vue3-axios-msw/) project demonstrates a clean layered frontend architecture:
+The [vuejs/vue3-axios-msw/](../../labs/frameworks/vue/vue3-axios-msw/) project demonstrates a clean layered frontend architecture:
 - **HTTP Client + Interceptors**: Single Axios instance attaching bearer tokens, handling `401` refresh/logout globally, and normalizing error payloads.
 - **Service Modules**: Pure functions per domain resource (`services/userService.js`) instead of calling `axios` inside `.vue` components.
 - **Composables (`useApi`)**: Reusable Composition API hooks managing `loading`, `error`, and `items` state automatically.
@@ -49,7 +49,7 @@ export function useFetch(fetcher) {
 
 ## Next.js 15 & React App Router Essentials
 
-Seen in [ai_editor/nextjs15-starter/](../../ai_editor/nextjs15-starter/) (Next.js 15.1, React 19, Tailwind CSS, Radix UI, Axios, `jose` JWT):
+Seen in [ai_editor/nextjs15-starter/](../../references/nextjs15-starter/) (Next.js 15.1, React 19, Tailwind CSS, Radix UI, Axios, `jose` JWT):
 - **Server Components by default**: Keep database calls, secrets, and heavy markdown/formatting libraries on the server; add `"use client"` only at interactive leaves.
 - **Turbopack dev server**: `next dev --turbopack` accelerates local HMR.
 - **Tailwind CSS + CVA (`class-variance-authority`)**: Compose accessible Radix primitives with `clsx` + `tailwind-merge` (`cn(...)` helper) to avoid conflicting utility classes.

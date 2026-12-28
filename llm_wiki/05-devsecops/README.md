@@ -8,8 +8,8 @@ DevSecOps embeds security engineering directly into the CI/CD lifecycle, applica
 
 | Topic | Focus Areas | Primary Repo References |
 |---|---|---|
-| [Pipeline & Application Security](./pipeline-and-appsec.md) | Shift-left CI gates, SAST/DAST/SCA, SonarQube, SBOM & Cosign, OWASP Top 10, secrets & PII log masking | [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml), [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md) |
-| [Cloud, Container & IAM Security](./cloud-container-iam-security.md) | Zero Trust, OAuth2/OIDC/Keycloak, non-root/distroless containers, Trivy, K8s RBAC/NetworkPolicy, AWS SG vs NACL, OPA/Kyverno | [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../spring%20boot/spring-boot-3-keycloak-integration/README.md), [`../12-system-design/architecture-and-cloud-patterns.md`](../12-system-design/architecture-and-cloud-patterns.md) |
+| [Pipeline & Application Security](./pipeline-and-appsec.md) | Shift-left CI gates, SAST/DAST/SCA, SonarQube, SBOM & Cosign, OWASP Top 10, secrets & PII log masking | [`../../spring%20boot/spring-boot-all/spring-boot-sonarqube/pom.xml`](../../labs/frameworks/spring-boot/spring-boot-all/spring-boot-sonarqube/pom.xml), [`../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md`](../../labs/languages/java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md) |
+| [Cloud, Container & IAM Security](./cloud-container-iam-security.md) | Zero Trust, OAuth2/OIDC/Keycloak, non-root/distroless containers, Trivy, K8s RBAC/NetworkPolicy, AWS SG vs NACL, OPA/Kyverno | [`../../spring%20boot/spring-boot-3-keycloak-integration/README.md`](../../references/spring-boot-3-keycloak-integration/README.md), [`../12-system-design/architecture-and-cloud-patterns.md`](../12-system-design/architecture-and-cloud-patterns.md) |
 
 ## Defense-in-Depth Lifecycle
 

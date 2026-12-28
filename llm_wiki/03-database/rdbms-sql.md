@@ -2,13 +2,13 @@
 
 > [Wiki Home](../README.md) / [Database](./README.md) / **RDBMS & SQL**
 
-Relational databases guarantee **ACID** transactions (Atomicity, Consistency, Isolation, Durability) via Write-Ahead Logging (WAL / Redo) and Multi-Version Concurrency Control (MVCC). This page synthesizes engine comparisons and tuning notes from [sql/](../../sql/), [docker/mysql/](../../docker/mysql/), [docker/postgre/](../../docker/postgre/), and [devops/prometheus_mysql/](../../devops/prometheus_mysql/).
+Relational databases guarantee **ACID** transactions (Atomicity, Consistency, Isolation, Durability) via Write-Ahead Logging (WAL / Redo) and Multi-Version Concurrency Control (MVCC). This page synthesizes engine comparisons and tuning notes from [sql/](../../labs/databases/sql/), [docker/mysql/](../../labs/devops/docker/mysql/), [docker/postgre/](../../labs/devops/docker/postgre/), and [devops/prometheus_mysql/](../../labs/devops/observability/prometheus_mysql/).
 
 ## Engine Internals Comparison
 
 ### MySQL (InnoDB) vs PostgreSQL
 
-Synthesized from [MySQLVsPostgreSQL.md](../../sql/MySQLVsPostgreSQL.md) and [MySQL.md](../../sql/MySQL.md):
+Synthesized from [MySQLVsPostgreSQL.md](../../labs/databases/sql/MySQLVsPostgreSQL.md) and [MySQL.md](../../labs/databases/sql/MySQL.md):
 
 | Feature | MySQL 8 (InnoDB) | PostgreSQL 16+ |
 |---|---|---|
@@ -21,7 +21,7 @@ Synthesized from [MySQLVsPostgreSQL.md](../../sql/MySQLVsPostgreSQL.md) and [MyS
 
 ### Oracle vs SQL Server
 
-Synthesized from [OracleVsSqlServer.md](../../sql/OracleVsSqlServer.md), [oracle.md](../../sql/oracle.md), and [PLSQL%20insert%20N%20record.md](../../sql/PLSQL%20insert%20N%20record.md):
+Synthesized from [OracleVsSqlServer.md](../../labs/databases/sql/OracleVsSqlServer.md), [oracle.md](../../labs/databases/sql/oracle.md), and [PLSQL%20insert%20N%20record.md](../../labs/databases/sql/PLSQL%20insert%20N%20record.md):
 
 | Feature | Oracle Database | Microsoft SQL Server |
 |---|---|---|
@@ -35,7 +35,7 @@ Synthesized from [OracleVsSqlServer.md](../../sql/OracleVsSqlServer.md), [oracle
 
 ### Subquery vs CTE vs Window Functions
 
-From [SubqueryVsCTE.md](../../sql/SubqueryVsCTE.md):
+From [SubqueryVsCTE.md](../../labs/databases/sql/SubqueryVsCTE.md):
 - **Subqueries**: Inline nested queries usable directly inside `WHERE IN (...)`, `EXISTS (...)`, and `UPDATE` predicates.
 - **CTEs (`WITH`)**: Named pre-query expressions that improve readability for multi-step reports, can be referenced multiple times, and support hierarchies via `WITH RECURSIVE`.
 - **Window Functions**: Compute rankings and running aggregates (`ROW_NUMBER()`, `RANK()`, `SUM() OVER (PARTITION BY ... ORDER BY ...)`) without collapsing rows.
@@ -69,8 +69,8 @@ FROM org_tree;
 ## Connection Pooling, Replication & Monitoring
 
 - **HikariCP**: Set `maximum-pool-size` conservatively (often `~2 * CPU_cores + effective_spindle_count`, typically 10–30 per service instance) and put PgBouncer/ProxySQL in front of high-fanout microservices.
-- **Primary-Replica Replication**: Route writes to Primary and analytics/read-heavy traffic to asynchronous Replicas ([docker/mysql/](../../docker/mysql/), [docker/postgre/](../../docker/postgre/)); handle replication lag for read-your-own-writes flows.
-- **Observability**: Track buffer cache hit ratio, active connections, slow queries, and lock waits using `mysqld-exporter` + Prometheus + Grafana ([devops/prometheus_mysql/](../../devops/prometheus_mysql/)).
+- **Primary-Replica Replication**: Route writes to Primary and analytics/read-heavy traffic to asynchronous Replicas ([docker/mysql/](../../labs/devops/docker/mysql/), [docker/postgre/](../../labs/devops/docker/postgre/)); handle replication lag for read-your-own-writes flows.
+- **Observability**: Track buffer cache hit ratio, active connections, slow queries, and lock waits using `mysqld-exporter` + Prometheus + Grafana ([devops/prometheus_mysql/](../../labs/devops/observability/prometheus_mysql/)).
 
 ## Common Pitfalls & Practical SQL Patterns
 

@@ -1,3 +1,0 @@
-spring.application.name=demo-service
-server.servlet.context-path=/demo-service
-server.port=9090
