@@ -43,7 +43,7 @@ flowchart LR
 ## Repository Map
 
 ```text
-tutorials/
+engineering-playbook/
 ├── README.md                  # Repository overview & navigation
 ├── LICENSE                    # MIT License
 ├── .gitignore                 # Ignores local/, references/, build outputs, logs, backups, secrets
@@ -118,8 +118,8 @@ tutorials/
 ### Clone
 
 ```bash
-git clone https://github.com/trunganhvu/tutorials.git
-cd tutorials
+git clone https://github.com/trunganhvu/engineering-playbook.git
+cd engineering-playbook
 ```
 
 ### Run a Docker Stack (Example: Observability or FastAPI)
