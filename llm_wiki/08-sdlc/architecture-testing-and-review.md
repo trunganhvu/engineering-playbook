@@ -33,7 +33,7 @@ Synthesizing [01.ManualTest.md](../../test/01.ManualTest.md) and automated testi
 
 ### Non-Functional Testing Types
 
-- **Performance / Load / Stress Testing**: Validate response-time SLAs under normal volume, high concurrency (Load), and beyond-capacity breaking points (Stress) using JMeter or k6.
+- **Performance / Load / Stress Testing**: Validate response-time SLAs under normal volume (**Load**), peak/breaking points (**Stress**), and sustained multi-hour memory/connection-leak checks (**Soak**) using JMeter or k6.
 - **Security Testing**: SAST (source scan, e.g., SonarQube), DAST (running app scan, e.g., OWASP ZAP, Burp Suite), IAST, and RASP.
 - **Regression, Smoke & Exploratory**: Smoke tests verify core paths after each build; regression prevents re-opening fixed bugs; free/monkey testing probes unexpected inputs.
 
@@ -62,6 +62,7 @@ Synthesizing [01.ManualTest.md](../../test/01.ManualTest.md) and automated testi
   1. *Correctness & Edge Cases*: Concurrency, null/empty inputs, error handling, backward-compatible API/DB changes.
   2. *Security & Reliability*: Authz checks, parameterized queries, timeouts, idempotency.
   3. *Maintainability*: Clear naming, minimal coupling, no speculative abstractions.
+- **Architectural Drivers & Senior Practices**: Tie design choices explicitly to **architectural drivers** (availability, latency, consistency, cost, team size) and documented tradeoffs; handle review disagreements with evidence/ADRs rather than taste; decompose work into vertical slices, onboard systematically onto legacy codebases (entry points -> data model -> deploy path -> tests), and mentor through pairing and clear feedback.
 - **Automated Gates**: Formatting/linting, unit/integration suite, coverage thresholds, and static analysis ([spring-boot-sonarqube](../../spring%20boot/spring-boot-all/spring-boot-sonarqube/)) must pass before human approval.
 
 ## Best Practices & Common Pitfalls

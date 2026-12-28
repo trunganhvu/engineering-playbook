@@ -60,7 +60,11 @@ FROM org_tree;
 2. **Equality before Range**: Place equality columns (`=`) before range columns (`>`, `<`, `BETWEEN`) in composite indexes.
 3. **Avoid Non-SARGable Predicates**: Never wrap indexed columns in functions (`WHERE YEAR(created_at) = 2025`); rewrite as range `created_at >= '2025-01-01' AND created_at < '2026-01-01'`.
 4. **Covering Indexes**: Include queried columns (or `INCLUDE (col)` in PostgreSQL) to enable `Index Only Scan`.
-5. **Inspect Execution Plans**: Use `EXPLAIN (ANALYZE, BUFFERS)` in PostgreSQL and `EXPLAIN ANALYZE` in MySQL 8 to spot sequential scans, bad row estimates, and nested-loop explosions.
+5. **Inspect Execution Plans**: Use `EXPLAIN (ANALYZE, BUFFERS)` in PostgreSQL and `EXPLAIN ANALYZE` in MySQL 8 to spot sequential scans, bad row estimates, and nested-loop explosions; inspect active lock waits with InnoDB `performance_schema.data_locks` / `pg_locks`.
+6. **Zero-Downtime Ops & Schema Modeling**:
+   - **Migrations & Online DDL**: Version schemas via **Flyway** or Liquibase (never manual ad-hoc prod edits); use online/non-blocking DDL (`CREATE INDEX CONCURRENTLY`, `pt-online-schema-change` / `gh-ost`) and **Expand-and-Contract** steps.
+   - **Safe Bulk Deletes**: Never run a single huge `DELETE FROM events WHERE ...` (bloats WAL/Undo and locks rows); delete in small PK-range batches or drop old range partitions.
+   - **Backup Verification & Data Types**: Untested backups are not backups—regularly practice `pg_restore`/PITR drills; normalize to `3NF` before denormalizing for read performance; store money in `DECIMAL`/`NUMERIC` or integer minor units, timestamps in `TIMESTAMPTZ` (UTC), and prefer lookup/check constraints over rigid DB `ENUM` types for evolving APIs.
 
 ## Connection Pooling, Replication & Monitoring
 
@@ -68,11 +72,15 @@ FROM org_tree;
 - **Primary-Replica Replication**: Route writes to Primary and analytics/read-heavy traffic to asynchronous Replicas ([docker/mysql/](../../docker/mysql/), [docker/postgre/](../../docker/postgre/)); handle replication lag for read-your-own-writes flows.
 - **Observability**: Track buffer cache hit ratio, active connections, slow queries, and lock waits using `mysqld-exporter` + Prometheus + Grafana ([devops/prometheus_mysql/](../../devops/prometheus_mysql/)).
 
-## Common Pitfalls
+## Common Pitfalls & Practical SQL Patterns
 
 - **`OFFSET` deep pagination**: `LIMIT 20 OFFSET 100000` scans and discards 100k rows; use keyset/cursor pagination (`WHERE id > :last_id ORDER BY id LIMIT 20`).
 - **Long-running transactions**: Hold locks and block PostgreSQL `VACUUM` / MySQL purge threads, causing table bloat and lock timeouts.
 - **Missing FK indexes in PostgreSQL**: PostgreSQL does not auto-create indexes on foreign key columns—add them manually to speed up parent deletes and joins.
+- **`NOT IN` + `NULL` trap**: `WHERE id NOT IN (1, 2, NULL)` returns **zero rows** (three-valued logic); use `NOT EXISTS` (anti-join) instead.
+- **`LEFT JOIN` killed by `WHERE` filter**: Filtering the right-hand table in `WHERE` turns `LEFT JOIN` into `INNER JOIN`; move optional predicates into the `ON` clause.
+- **`GROUP BY` join fanout**: Joining `orders` to both `order_items` and `payments` multiplies rows before `SUM()`/`COUNT()`; aggregate each child table in a CTE before joining.
+- **Must-know analytical SQL recipes**: Running balance (`SUM() OVER (ORDER BY ts)`), top-N per group (`ROW_NUMBER()`), consecutive active-day streaks (gaps-and-islands: `dt - ROW_NUMBER() * interval '1 day'`), order-ID gaps (`LAG`/`LEAD`), conditional pivot (`FILTER (WHERE ...)`), filling empty weeks (`generate_series` left-joined to aggregates), atomic `UPSERT` (`INSERT ... ON CONFLICT DO UPDATE`), and ledger-vs-wallet balance drift checks.
 
 ## Related Pages
 

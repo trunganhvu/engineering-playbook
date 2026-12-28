@@ -17,8 +17,8 @@ Synthesized from [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md):
 ### AWS Global Infrastructure & Core Services
 
 - **Region -> Availability Zone (AZ) -> Local Zone -> Edge Location**: Regions are physically isolated geographic clusters (`>= 3` AZs each for high availability). Local Zones extend compute close to specific metro areas; Edge Locations power CloudFront CDN and Route 53 DNS caching with lower latency.
-- **Compute & Containers**: EC2 (AMIs, EBS volumes + snapshots, Security Groups), Auto Scaling, Lambda, ECR, ECS, EKS, AWS Fargate.
-- **Storage & Database**: S3 (object storage), EBS (block storage), EFS (shared POSIX), RDS/Aurora (managed SQL), DynamoDB (serverless NoSQL), ElastiCache.
+- **Compute & Containers**: EC2 (AMIs, EBS volumes + snapshots, Security Groups; resize behind Auto Scaling / Target Groups to avoid downtime), Lambda, ECR, ECS, EKS, AWS Fargate.
+- **Storage & Database**: S3 (object storage — always enable Versioning + all 4 Block Public Access flags unless intentionally public), EBS (block storage), EFS (shared POSIX), RDS/Aurora (managed SQL), DynamoDB (serverless NoSQL), ElastiCache.
 - **Networking & Messaging**: VPC, ALB/NLB, Route 53, CloudFront, NAT Gateway, PrivateLink, Transit Gateway, SQS, SNS, EventBridge, API Gateway.
 
 Repo Spring Boot + AWS integrations: [`../../spring%20boot/demo/AWS-S3/README.md`](../../spring%20boot/demo/AWS-S3/README.md), [`../../spring%20boot/demo/AWS-SQS/README.md`](../../spring%20boot/demo/AWS-SQS/README.md), and [`../../spring%20boot/demo/AWS-CLOUDWATCH/README.md`](../../spring%20boot/demo/AWS-CLOUDWATCH/README.md).
@@ -45,8 +45,10 @@ terraform apply tfplan
 | Pillar | Purpose | Repo Stack | Key Signals |
 |---|---|---|---|
 | **Metrics** | Time-series numeric telemetry & alerting | Prometheus + `mysqld-exporter` + Grafana + Spring Boot Actuator | Latency, saturation, error rate, `mysql_up`, JVM heap |
-| **Logs** | Structured event records & full-text search | Logback + Logstash + Elasticsearch + Kibana (ELK), CloudWatch Agent | Request IDs, stack traces, audit trails |
-| **Traces** | End-to-end distributed request timing | OpenTelemetry + Jaeger/Tempo + AWS X-Ray | Cross-service spans, downstream DB/HTTP bottlenecks |
+| **Logs** | Structured event records & full-text search | Logback + Logstash + Elasticsearch + Kibana (ELK/EFK), **Grafana Loki**, CloudWatch Agent | Request IDs, stack traces, audit trails |
+| **Traces** | End-to-end distributed request timing | OpenTelemetry + Jaeger/**Tempo** + AWS X-Ray | Cross-service spans, downstream DB/HTTP bottlenecks |
+
+> **Loki/Tempo vs ELK**: **Prometheus + Grafana + Loki + Tempo (LGTM)** lowers storage cost by indexing log labels instead of full text (correlating seamlessly by `trace_id`), whereas **ELK/EFK** excels at arbitrary high-cardinality full-text search.
 
 ### Prometheus + Grafana + MySQL Exporter Stack
 

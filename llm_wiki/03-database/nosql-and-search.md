@@ -74,7 +74,8 @@ GET /logs-app/_search
 ## Vector Databases (`pgvector`, Qdrant, Milvus)
 
 - **Index Types**: **HNSW** (Hierarchical Navigable Small World — high recall, low latency, higher RAM) vs **IVF-PQ** (smaller memory footprint via quantization, slightly lower recall).
-- **Hybrid Search**: Combine dense cosine/dot-product vector similarity with sparse keyword BM25 (Reciprocal Rank Fusion) for higher RAG accuracy on exact IDs, SKUs, and acronyms.
+- **Hybrid Search**: Combine dense cosine/dot-product vector similarity with sparse keyword BM25 (Reciprocal Rank Fusion) and an optional cross-encoder **reranker** for higher RAG accuracy on exact IDs, SKUs, and acronyms.
+- **When `pgvector` Is Enough**: For small-to-mid corpora (under a few million vectors) where transactional joins, ACL filters, and single-DB ops matter most, **PostgreSQL + `pgvector` (+ `tsvector` FTS)** avoids running a separate vector database cluster. Move to Qdrant/Milvus/Pinecone only when dedicated ANN scaling, multi-tenant sharding, or memory isolation justifies extra infra.
 
 ## Related Pages
 

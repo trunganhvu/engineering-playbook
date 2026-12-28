@@ -62,6 +62,18 @@ Checkout -> Payment Service (Idempotency-Key) -> Ledger (Double-Entry Pending)
 | **Hotspot Accounts** | Shard large merchant/platform fee accounts into `N` sub-accounts (aggregated on read) | Lock contention when thousands of buyers pay one merchant simultaneously |
 
 - **Payment rails overview**: **Card networks** (Customer -> Merchant -> Acquirer/PSP -> Network [Visa/MC] -> Issuing Bank: Auth in seconds, Clearing/Settlement batched T+1–T+3), **Bank transfers** (`ACH`/`SEPA` batched, low cost; `FedNow`/`UPI`/VietQR instant real-time), **SWIFT** (cross-border correspondent messaging), **Digital Wallets** (tokenized card/stored balance).
+- **Vietnam & E-Wallet Case Patterns (MiniWallet, VNPay IPN, Ticketing)**:
+  - **MiniWallet & Top-Up Saga**: Model `pending -> posted` double-entry transfers across user/merchant/clearing accounts; use Saga compensation when bank/gateway credit succeeds but wallet ledger fails (or vice versa).
+  - **VNPay / Third-Party Payment IPN**: Verify HMAC/checksum signature, persist raw IPN payload, handle **late/duplicate/out-of-order IPNs** idempotently via transaction reference (`vnp_TxnRef`), return expected ACK codes, and run scheduled **queryDR + daily reconciliation**.
+  - **Seat Booking Without Overselling**: Combine short-lived seat **holds** (TTL expiration) with conditional atomic `UPDATE seats SET status='HELD' WHERE id=? AND status='AVAILABLE'` (or pessimistic row lock) and an immutable booking ledger; never check availability in Java memory before updating.
+
+## 5. High-Value Failure Modes & Low-Level Implementation Drills
+
+- **Redis outage (100x DB spike)**: If cache dies at `10,000` read RPS, unprotected traffic slams PostgreSQL directly; mitigate with local L1 micro-cache fallback, circuit breakers, rate limiting/load shedding, and graceful degradation.
+- **Database connection pool exhaustion**: Slow downstream calls or `open-in-view` pin HikariCP slots until all requests queue and time out; keep transactions short, set connection/statement timeouts, and size pools strictly below DB `max_connections`.
+- **Check-then-act lazy cache bug**: Two threads checking `if (cache.get(k) == null)` race to compute and overwrite; use atomic `computeIfAbsent` (watch blocking inside `ConcurrentHashMap`!) or single-flight coalescing.
+- **Custom LRU Cache in Java**: Extend `LinkedHashMap(capacity, 0.75f, true)` (access-order = `true`) and override `removeEldestEntry(Map.Entry eldest)` returning `size() > capacity` (guard with a lock if shared across threads).
+- **Multi-language & scheduling data modeling**: Separate entity core rows from `(entity_id, locale)` translation tables for i18n; store recurring availability as rule + exception override rows (UTC + IANA timezone ID like `Asia/Ho_Chi_Minh`, never fixed `+07:00` offset alone where DST exists).
 
 ## Cross-References
 

@@ -12,6 +12,7 @@ Java is a statically typed, object-oriented and functional-capable JVM language 
 | **Java 11** | `var` in lambdas, `String.isBlank/lines/strip`, `Files.readString`, standard `HttpClient`, collection `.of` / `.copyOf` (9–11) | [Java%20versions.md](../../java/Java%20versions.md) |
 | **Java 17** | `record` data carriers, `sealed` classes, text blocks (`"""`), pattern matching for `instanceof`, `Stream.toList()` | [Java%20versions.md](../../java/Java%20versions.md) |
 | **Java 21** | Virtual Threads (`Thread.ofVirtual()`), Sequenced Collections, Pattern Matching for `switch` (incl. `null`) | [Java%20versions.md](../../java/Java%20versions.md) |
+| **Java 25 (LTS)** | Compact source files & `IO.readln()` / `void main()`, Flexible Constructor Bodies, Scoped Values (final), Structured Concurrency (preview) | — |
 
 ## JVM CLI & Packaging Tools
 
@@ -64,8 +65,13 @@ See [java-collections/](../../java/java-collections/), [java-implement-hashmap/]
    - `supplyAsync(...)` starts async work; `thenApply` transforms results; `thenCompose` chains dependent futures; `thenCombine` merges two independent futures; `allOf`/`anyOf` coordinate batches.
 3. **Project Reactor** ([java-reactor/](../../java/java-reactor/)):
    - Non-blocking backpressure streams using `Mono<T>` (0..1) and `Flux<T>` (0..N), foundational for Spring WebFlux.
-4. **Java 21 Virtual Threads**:
+4. **Java 21–25 Virtual Threads & Structured Concurrency**:
    - Cheap JVM-managed threads (`Executors.newVirtualThreadPerTaskExecutor()`) ideal for blocking I/O without reactive complexity; avoid `synchronized` around long I/O calls (pinning in JDK 21, resolved in JDK 24).
+   - **Structured Concurrency** bounds child-task lifetimes to one parent scope (canceling siblings on failure), and **`ScopedValue`** replaces mutable `ThreadLocal` leaks safely on virtual threads.
+5. **JVM Internals, GC & Linux I/O**:
+   - **Memory & ClassLoader**: Heap (Young/Old), Metaspace, thread stacks, Direct buffers; Parent Delegation class loading avoids overriding core `java.*` classes.
+   - **Garbage Collectors & OOM**: **G1GC** (default balanced pauses) vs **ZGC** (sub-ms pauses for large heaps via colored pointers); distinguish `Java heap space`, `Metaspace`, `Direct buffer`, and native thread OOMs.
+   - **OS I/O**: Network servers scale via **`epoll` / file descriptors** (`ulimit -n`) and OS page cache alongside JVM heap (avoid double-sizing heap past RAM leaving zero room for page cache).
 
 ```java
 CompletableFuture<String> userF = CompletableFuture.supplyAsync(() -> "Alice");
@@ -78,7 +84,10 @@ String summary = userF.thenCombine(scoreF, (u, s) -> u + ":" + s).join();
 - **SOLID & Coupling**: Favor interface-driven loose coupling and constructor dependency injection ([java-solid/](../../java/java-solid/), [DependencyInjectionDemo/](../../java/DependencyInjectionDemo/), [Tight%20coupling%20vs%20Loose%20coupling.md](../../java/Tight%20coupling%20vs%20Loose%20coupling.md)).
 - **GoF Patterns**: Singleton (watch serialization breaks via `readResolve`), Factory, Prototype, Facade, Proxy, Flyweight, Observer ([DesignPatterns/](../../java/DesignPatterns/)).
 - **Security Pitfall — Non-Static Inner Classes**: Compiler generates package-private synthetic accessors for private outer fields inside non-static inner classes; use `private static class` when outer instance state is not needed ([Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md](../../java/Vulnerability%20Inner%20Class%20Containing%20Sensitive%20Data.md)).
-- **Common Gotchas**: Always use `BigDecimal(String)` (never `BigDecimal(double)`) for currency ([java-large-numbers/](../../java/java-large-numbers/)); prefer `URI` over `URL` for equality checks (avoids DNS lookups, see [URL%20vs%20URI.md](../../java/URL%20vs%20URI.md)); minimize `@SuppressWarnings` scope ([SuppressWarnings.md](../../java/SuppressWarnings.md)).
+- **Common Gotchas & Production Bug Catalog** (frequent bugs in human and AI-generated Java code):
+  - **Numeric & Money**: Always use `new BigDecimal("0.1")` (never `double`) for currency ([java-large-numbers/](../../java/java-large-numbers/)), and compare amounts with **`compareTo()`** rather than `equals()` (`1.0` vs `1.00` fails `equals()`). Watch **`Integer` cache (`-128..127`)** breaking `==`, **`Comparator` subtraction overflow** (`a - b`), binary-search `mid = (l + r) / 2` overflow (use `l + ((r - l) >>> 1)`), and **`Math.abs(Integer.MIN_VALUE)` staying negative** when hashing shards (`hash & Integer.MAX_VALUE`).
+  - **Collections & Generics**: `Arrays.asList()` returns fixed-size list (`remove()` throws `UnsupportedOperationException`); `List.remove(int)` vs `Integer.valueOf(x)`; removing inside `for-each` throws `ConcurrentModificationException` (use `removeIf` / iterator); mutable keys break `HashMap` / `HashSet`; `TreeSet` drops elements whose `Comparator` returns `0`; `Collectors.toMap()` throws on duplicate keys without a merge function; follow **PECS** (*Producer `extends`, Consumer `super`*) across generic type erasure.
+  - **API & Misc**: Never call `Optional.get()` unchecked; supply true identity values to `Stream.reduce()`; escape regex metacharacters in `String.split(".")`; watch fall-through in classic `switch`; store instants in UTC (`Instant` / `OffsetDateTime`); prefer `URI` over `URL` for equality checks (avoids DNS lookups, see [URL%20vs%20URI.md](../../java/URL%20vs%20URI.md)); minimize `@SuppressWarnings` scope ([SuppressWarnings.md](../../java/SuppressWarnings.md)).
 
 ## Related Pages
 

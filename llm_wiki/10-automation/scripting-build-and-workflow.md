@@ -48,6 +48,7 @@ In CI pipelines such as [.gitlab-ci.yml](../../cicd/demo/student-gitlab/.gitlab-
 | **Zapier / Make** | Cloud SaaS no-code trigger -> action | SaaS only | Lightweight marketing/CRM/Slack integrations |
 | **n8n** | Visual node workflows + JS/Python code nodes | Self-hostable (Docker), source-available | Internal ops automation, webhook glue, AI tool flows |
 | **Temporal** | Durable code-first workflows (Go, Java, TS, Python) | Self-hosted or Temporal Cloud | Mission-critical sagas, long-running retries, payment/order orchestration |
+| **Quartz Cluster / Cron + Rundeck** | JDBC-backed clustered scheduler / Day-2 ops UI | Self-hosted | Distributed Java scheduled jobs (single-node execution lock), Ansible + Rundeck self-service runbooks (always make cron jobs idempotent & alert on missed runs) |
 
 ## Infrastructure Automation: Ansible vs Terraform
 

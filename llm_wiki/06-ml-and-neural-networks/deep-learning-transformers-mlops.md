@@ -70,7 +70,7 @@ optimizer.step()
 | Approach | What Changes | Latency / Cost | Best Used For |
 |---|---|---|---|
 | **Prompt / Context Engineering** | System instructions, few-shot examples, structured JSON schema | Lowest upfront cost; higher prompt tokens | Rapid iteration, reasoning, tool calling |
-| **RAG (Retrieval-Augmented Generation)** | External vector/hybrid index injected at query time | Retrieval overhead + context tokens | Fresh, private, or citable knowledge bases |
+| **RAG (Retrieval-Augmented Generation)** | External vector/hybrid index injected at query time (`pgvector` + FTS + reranker often suffices below a few million docs) | Retrieval overhead + context tokens | Fresh, private, or citable knowledge bases |
 | **LoRA / QLoRA Fine-Tuning** | Low-rank adapters ($W + BA$) on frozen base weights (4-bit for QLoRA) | Training GPU hours; low serving overhead | Enforcing tone, domain syntax, compact specialized models |
 | **Full Fine-Tuning / Pretraining** | All model weights updated | Very high compute & data curation cost | Domain-specific foundation models |
 

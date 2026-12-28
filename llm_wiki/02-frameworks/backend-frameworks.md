@@ -33,6 +33,11 @@ Key production patterns distilled from [spring%20boot/](../../spring%20boot/):
    - **Resilience & Observability**: `spring-boot-actuator` (`/actuator/health`, Prometheus metrics), `spring-boot-circuit-breaker` (Resilience4j), `spring-boot-aop` / `spring-boot-mask-sensitive-log-annotation-security` (PII log masking).
    - **Persistence & Scale**: `spring-boot-connect-pool-hikari`, `spring-boot-liquibase` (schema migrations), `spring-boot-benchmark-insert/` (batch inserts), `spring-boot-redis-cache`, `spring-batch`.
    - **Security & Cloud**: `spring-boot-3-keycloak-integration/` (OAuth2/OIDC JWT resource server), `spring-cloud-gateway`, `demo/AWS-S3/`, `demo/AWS-SQS/`, `demo/microservice-webflux/`.
+5. **Spring Core, Persistence & Operations Checklist**:
+   - **Core & Lifecycle**: `@Component` (class-level auto-scan) vs `@Bean` (factory method for third-party types), `@ComponentScan` base-package traps, **Auto-Configuration** (`META-INF/spring/...imports` + `@ConditionalOn*`), **`DispatcherServlet`** request pipeline, **AOP Proxy & `BeanPostProcessor`**.
+   - **`@Transactional` Traps**: Self-invocation (`this.method()`) bypasses Spring proxies so no transaction starts; checked exceptions do **not** roll back by default (`rollbackFor = Exception.class`); never set `spring.jpa.hibernate.ddl-auto=update/create` in prod (use Flyway or Liquibase).
+   - **JPA vs MyBatis & Pagination**: Use `JpaSpecificationExecutor` / DTO projections for dynamic filtering without leaking entities; choose **MyBatis** when complex dynamic SQL, explicit batch updates, or fine-grained execution-plan control outrank ORM convenience; pick `@GeneratedValue(SEQUENCE)` (batchable) over `IDENTITY` on PostgreSQL/Oracle.
+   - **Integrations & Jobs**: Spring Event / `@TransactionalEventListener(phase = AFTER_COMMIT)`, **Spring Kafka / Spring AMQP**, **Quartz Cluster** (JDBC-backed distributed scheduling), rotating refresh tokens in Resource Server, and third-party payment callbacks (e.g., VNPay IPN HMAC verification + idempotency).
 
 ```yaml
 # Recommended Spring Boot production JPA & graceful shutdown defaults

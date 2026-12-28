@@ -47,6 +47,7 @@ Drawn from the Agile and PMI-ACP resources in [pmi/acp/PMIACP/](../../pmi/acp/PM
 1. **Detect & Triage**: Automated SLO burn-rate alerts trigger an Incident Commander (IC), Comms Lead, and Subject Matter Experts.
 2. **Mitigate First**: Restore service (rollback, feature flag off, traffic drain, failover) before root-cause forensics.
 3. **Blameless Postmortem**: Document timeline, customer impact, contributing factors (5 Whys), what went well, and tracked corrective action items with owners and due dates.
+4. **Hands-On Incident Drill Loop**: Read metrics (RPS, p95/p99, DB pool/CPU) -> correlate structured logs/`trace_id` -> isolate root cause (e.g., cache down, lock wait, bad deploy) -> mitigate -> patch & verify with regression test -> close postmortem.
 
 ```yaml
 # Example Production Readiness & Release Checklist

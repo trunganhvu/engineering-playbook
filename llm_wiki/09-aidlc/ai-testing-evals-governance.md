@@ -8,6 +8,8 @@
 
 - **Test Synthesis**: Generate boundary, equivalence, and negative unit tests from specs and function signatures; require humans or deterministic assertions to verify that tests fail when business logic breaks (never accept tautological mocks).
 - **AI Code Review**: Run automated PR reviewers for N+1 queries, missing auth checks, error-swallowing, and spec compliance *before* human review; keep final merge authority with human maintainers + deterministic CI gates.
+- **Three Self-Questions When Reviewing AI-Generated Code**: (1) *Does it preserve invariants under concurrency and nulls?* (watch check-then-act lazy caches, missing locks, `Optional.get()`, SQL `NOT IN`/`LEFT JOIN`/`GROUP BY` fanout traps), (2) *Where are the silent boundary bugs?* (`BigDecimal.equals` vs `compareTo`, `Integer` cache `==`, `Math.abs(MIN_VALUE)`, raw `startsWith` path traversal, off-by-one pagination), (3) *Can I verify it with a real failing-then-passing test?*
+- **AI-Agent-Friendly Codebases & Backend LLM Ops**: Maintain strict types, fast local tests, explicit module boundaries, and concise `AGENTS.md`/`DESIGN.md` anchors so agents navigate cleanly. For backend LLM integrations, trace every call (**OpenTelemetry/cost/p95 latency**), enforce **function calling** strictly as *model proposes -> backend validates & executes tool* (never let the model hold raw DB/shell creds), and evaluate toolkits (e.g., AWS Agent Toolkit + Claude Code) under least-privilege IAM.
 - **Anti-Pattern Warning**: Never let an AI agent modify existing acceptance tests or weaken assertions to make failing code pass.
 
 ## LLM Evaluation (Eval) Harnesses

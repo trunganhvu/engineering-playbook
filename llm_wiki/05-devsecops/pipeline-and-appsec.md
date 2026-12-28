@@ -47,7 +47,8 @@ cosign verify ghcr.io/org/api@sha256:... --certificate-identity-regexp=".*" --ce
 | **Injection (A03)** | Parameterized queries (`PreparedStatement` / JPA bind params), strict allowlists for dynamic sort columns |
 | **Insecure Design / SSRF (A04 / A10)** | Validate outbound URLs against private/metadata CIDRs (`169.254.169.254`), enforce IMDSv2 on AWS |
 | **Security Misconfiguration (A05)** | Disable stack traces in prod responses, restrict `/actuator/*`, remove default creds |
-| **Identification & Auth Failures (A07)** | Short-lived JWTs, PKCE for SPAs, rate-limited login, MFA for privileged roles |
+| **Identification & Auth Failures (A07)** | Distinguish `401` (unauthenticated) vs `403` (unauthorized); short-lived JWTs, PKCE, **rotating refresh tokens with reuse detection**, Argon2id/bcrypt password hashing, MFA |
+| **Path Traversal (File APIs)** | **Never** validate with raw `path.startsWith(baseDir)` (`/tmp/app-evil` passes `/tmp/app`!); resolve canonical real path (`toRealPath()` / `normalize()`) and verify it starts with `baseDir` **plus trailing path separator** (`Path.startsWith(basePath)` in Java `nio`) |
 
 ### Repository Case Study 1: Java Inner-Class Data Exposure
 

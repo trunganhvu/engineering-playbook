@@ -40,6 +40,9 @@ Synthesizing [KafkaVsRabbitMQ.md](../../microservices/KafkaVsRabbitMQ.md) with d
   - *At-most-once*: Commit offset before processing (fast, risks loss).
   - *At-least-once*: Commit offset after processing (standard; requires idempotent consumers).
   - *Exactly-once (EOS)*: Idempotent producer (`enable.idempotence=true`) + transactional read-process-write inside Kafka.
+- **Kafka Producer, Partitioning & RabbitMQ Reliability**:
+  - *Kafka*: Tune producer `acks=all`, `retries`, `linger.ms`/batching, and avoid **dual-write** (DB + Kafka without Transactional Outbox); track **consumer group rebalance & liveness** (`session.timeout.ms`, `max.poll.interval.ms`, cooperative sticky assignor) and size partitions for lag/long-running tasks.
+  - *RabbitMQ*: Set consumer **manual `ack`**, bounded **`prefetch` (QoS)** to prevent one slow worker from hoarding messages, and route poisoned/expired messages through a **Dead-Letter Exchange (DLX)** with delayed retry queues.
 
 ```yaml
 # Minimal Debezium PostgreSQL CDC Connector config (Kafka Connect REST payload)

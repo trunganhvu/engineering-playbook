@@ -39,6 +39,8 @@ CMD ["java", "-jar", "app.jar"]
 1. Copy dependency manifests (`pom.xml`, `package-lock.json`, `requirements.txt`) **before** `COPY src/ src/` so dependency layers stay cached across code edits.
 2. Add `.git`, `target/`, `node_modules/`, `.env`, and IDE folders to `.dockerignore` to prevent cache invalidation and secret leaks in build context.
 3. Run runtime processes as a non-root user (`USER 10001:10001`); see [Cloud, Container & IAM Security](../05-devsecops/cloud-container-iam-security.md).
+4. **Use exec-form `CMD` / `ENTRYPOINT` for PID 1**: Shell form (`CMD java -jar app.jar`) wraps the app under `/bin/sh`, swallowing `SIGTERM` during rolling updates and forcing hard `SIGKILL` after timeout; prefer `ENTRYPOINT ["java", "-jar", "/app/app.jar"]` (or add `tini`).
+5. **Single-VPS Production Pattern**: Pair Docker Compose behind **Nginx reverse proxy** (TLS + **Blue-Green** upstream port swap on deploy) for lean low-cost services before adopting Kubernetes.
 
 ## 2. Docker CLI & Compose Cheat-Sheet
 
@@ -119,6 +121,7 @@ helm upgrade --install my-app ./chart -n prod --create-namespace -f values-prod.
 - **Always define CPU/memory `requests` and `limits` in Kubernetes**: Unbounded containers risk noisy-neighbor CPU throttling or node-wide OOMKills.
 - **Configure separate `readinessProbe` and `livenessProbe`**: Failing readiness removes a Pod from Service endpoints gracefully; failing liveness restarts the container.
 - **Avoid `latest` tags in `Deployment` manifests**: `imagePullPolicy` ambiguity can leave nodes running mismatched image versions.
+- **Know the K8s request path**: External traffic flows `DNS -> LB/Ingress -> Service (kube-proxy/IPVS/eBPF) -> Ready Pod endpoint`; debug broken traffic layer by layer (`kubectl get endpoints`, `describe ingress`, pod readiness).
 
 ## 6. Repository References
 

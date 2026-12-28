@@ -13,7 +13,9 @@ Reliable software delivery starts with predictable Linux shell operations, disci
 | Service & journal logs | `systemctl status nginx`, `journalctl -u docker -n 100 -f` | Follow systemd unit logs in real time |
 | File permissions & SSH | `chmod 600 ~/.ssh/id_rsa`, `chmod 700 ~/.ssh` | Required by OpenSSH before key-based auth works |
 | Kernel tuning (ES/containers) | `sysctl -w vm.max_map_count=262144` | Prevents Elasticsearch bootstrap memory-map failures |
-| Text & log filtering | `grep -rn "ERROR" app.log \| awk '{print $1,$2}'` | Fast CLI triage before shipping logs to ELK |
+| Text & log filtering | `grep -rn "ERROR" app.log \| awk '{print $1,$2}'` | Fast CLI triage before shipping logs to ELK (e.g., p95 latency from access logs) |
+| Network & TLS triage | `dig host`, `curl -vI url`, `ss -tlnp`, `openssl s_client -connect host:443` | Pinpoint DNS, HTTP/proxy, port-binding, and cert-expiry faults quickly |
+| VPS app service (`systemd`) | `Restart=on-failure`, `EnvironmentFile=/etc/app.env`, `SuccessExitStatus=143` | Safe Spring Boot daemon lifecycle (handles `SIGTERM` graceful exit cleanly) |
 
 ## 2. Git Architecture & Daily Cheat-Sheet
 

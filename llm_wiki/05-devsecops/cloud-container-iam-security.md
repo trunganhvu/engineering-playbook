@@ -61,7 +61,8 @@ Synthesized from [`../../aws/AwsForBeginner.md`](../../aws/AwsForBeginner.md) an
 |---|---|---|---|---|
 | **Security Group (SG)** | ENI / EC2 / RDS instance | **Yes** (return traffic auto-allowed) | Allow-only rules | Micro-segmentation between app tiers (`ALB -> App -> DB`) |
 | **Network ACL (NACL)** | VPC Subnet boundary | **No** (must allow inbound + ephemeral outbound) | Ordered Allow & Deny rules | Subnet-level coarse guardrails, explicit IP blocks |
-| **AWS IAM** | Identities, roles, resource policies | N/A (evaluated per API call) | Explicit Deny > Explicit Allow > Implicit Deny | Least-privilege API access, temporary STS/IRSA credentials |
+| **AWS IAM** | Identities, roles, resource policies | N/A (evaluated per API call) | Explicit Deny > Explicit Allow > Implicit Deny | Prefer short-lived **IAM Roles** (STS/IRSA) over long-lived **IAM Users** with static access keys |
+| **S3 Hardening** | Bucket policies & public access block | Resource-level | All 4 Block Public Access flags + Versioning | Prevents accidental bucket leaks and destructive overwrites (`aws s3api put-public-access-block`) |
 | **WAF & Shield** | CloudFront / ALB edge | L7 inspection | Managed & custom rules | SQLi/XSS filtering, rate limiting, DDoS mitigation |
 
 ## 4. Policy-as-Code & Compliance Automation (OPA / Kyverno)
