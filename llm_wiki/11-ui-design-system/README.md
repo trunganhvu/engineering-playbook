@@ -47,7 +47,7 @@ A synthesized engineering and product-design knowledge base for **UI Design Syst
 | **Build on Headless Primitives** | Base UI, Radix Primitives, React Aria, Ariakit, Headless UI, Ark UI, Reka UI, Bits UI | Custom brand identity with strict WCAG accessibility needs | Zero visual defaults; requires dedicated styling & docs effort |
 | **Multi-Platform / Web Components** | Style Dictionary v5 / Terrazzo + Lit / Web Awesome (ex-Shoelace) / Lion / Polaris WC | Polyglot stacks (React + Vue + legacy + POS/checkout) | Framework-agnostic reuse, extra SSR/form-association friction |
 
-## Grounding in This Repository (`f:\DEV\tutorials`)
+## Grounding in This Repository (`f:\DEV\engineering-playbook`)
 
 Two UI stacks already in this workspace illustrate modern design-system building blocks — and real-world config drift:
 
